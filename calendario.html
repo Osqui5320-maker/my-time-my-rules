@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calendario | My time, My rules</title>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+  <div class="app">
+    <header class="top encabezado-con-logo">
+      <div class="brand">My time, My rules</div>
+      <img class="logo-up" src="./Logo UP.png" alt="Universidad Panamericana, SMART Center, Campus Aguascalientes">
+    </header>
+
+    <main class="calendario">
+      <h1>Calendario</h1>
+
+      <section class="card" aria-labelledby="mes-calendario">
+        <h2 id="mes-calendario">Octubre 2026</h2>
+        <button id="mes-anterior" type="button">Mes anterior</button>
+        <button id="mes-siguiente" type="button">Mes siguiente</button>
+
+        <table class="calendario-mes" aria-labelledby="mes-calendario">
+          <thead>
+            <tr>
+              <th scope="col" abbr="Lunes">L</th>
+              <th scope="col" abbr="Martes">M</th>
+              <th scope="col" abbr="Miércoles">M</th>
+              <th scope="col" abbr="Jueves">J</th>
+              <th scope="col" abbr="Viernes">V</th>
+              <th scope="col" abbr="Sábado">S</th>
+              <th scope="col" abbr="Domingo">D</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="otro-mes">28</td>
+              <td class="otro-mes">29</td>
+              <td class="otro-mes">30</td>
+              <td>1</td>
+              <td>2</td>
+              <td>3</td>
+              <td>4</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>6</td>
+              <td>7</td>
+              <td>8</td>
+              <td>9</td>
+              <td>10</td>
+              <td>11</td>
+            </tr>
+            <tr>
+              <td><a class="dia-elegido" href="#actividades" aria-label="12 de octubre, ver actividades">12</a></td>
+              <td>13</td>
+              <td>14</td>
+              <td>15</td>
+              <td>16</td>
+              <td>17</td>
+              <td>18</td>
+            </tr>
+            <tr>
+              <td>19</td>
+              <td>20</td>
+              <td>21</td>
+              <td>22</td>
+              <td>23</td>
+              <td>24</td>
+              <td>25</td>
+            </tr>
+            <tr>
+              <td>26</td>
+              <td>27</td>
+              <td>28</td>
+              <td>29</td>
+              <td>30</td>
+              <td>31</td>
+              <td class="otro-mes">1</td>
+            </tr>
+          </tbody>
+        </table>
+
+      </section>
+
+      <section class="card" id="actividades" aria-labelledby="titulo-actividades">
+        <div class="inicio-fila">
+          <h2 id="titulo-actividades">Actividades</h2>
+          <time id="fecha-actividades"></time>
+        </div>
+
+        <div id="lista-actividades"></div>
+      </section>
+
+      <section class="card" id="horario-semanal" aria-labelledby="titulo-horario-semanal">
+        <h2 id="titulo-horario-semanal">Horario semanal</h2>
+        <p>
+          Organiza tu agenda semanal considerando las estrategias que aprendiste
+          en los apartados anteriores.
+        </p>
+        <p id="detalle-semana"></p>
+
+        <div class="semana-desplazable" tabindex="0" role="region" aria-label="Cuadrícula del horario semanal">
+          <table class="tabla-horario semana-tabla" aria-labelledby="titulo-horario-semanal">
+            <thead>
+              <tr>
+                <th scope="col">Hora</th>
+                <th scope="col">Lunes</th>
+                <th scope="col">Martes</th>
+                <th scope="col">Miércoles</th>
+                <th scope="col">Jueves</th>
+                <th scope="col">Viernes</th>
+                <th scope="col">Sábado</th>
+                <th scope="col">Domingo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">06:00</th>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">07:00</th>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">08:00</th>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">09:00</th>
+                <td class="semana-bloque">Entrega de bocetos</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">10:00</th>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">11:00</th>
+                <td class="semana-bloque">Examen parcial</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">12:00</th>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">13:00</th>
+                <td class="semana-bloque">Asesoría con docente</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">14:00</th>
+                <td class="semana-bloque">Comida</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">15:00</th>
+                <td class="semana-bloque">Descanso</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">16:00</th>
+                <td class="semana-bloque">Asesoría con psicología</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">17:00</th>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">18:00</th>
+                <td></td>
+                <td></td>
+                <td class="semana-bloque">
+                  Avance de proyecto<br>
+                  <small>18:00–19:30</small>
+                </td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">19:00</th>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">20:00</th>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">21:00</th>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">22:00</th>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">23:00</th>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button class="btn" id="completar-horario" type="button">
+          Completar horario semanal
+        </button>
+
+        <a class="volver-ejercicios" href="index.html">← Volver al inicio</a>
+      </section>
+    </main>
+
+    <nav class="tabs" aria-label="Secciones de Horario Claro">
+      <div>
+        <a class="tab" href="index.html">Inicio</a>
+        <a class="tab" href="calendario.html" aria-current="page">Calendario</a>
+        <a class="tab" href="agregar.html">Agregar</a>
+        <a class="tab" href="perfil.html">Perfil</a>
+      </div>
+    </nav>
+  </div>
+  <script src="actividades.js"></script>
+  <script>
+    document.getElementById("completar-horario").addEventListener("click", function () {
+      localStorage.setItem("horario-semanal-completo", "si");
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+
+</html>

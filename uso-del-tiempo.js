@@ -1,130 +1,138 @@
-const seccionUsoTiempo = document.getElementById("uso-del-tiempo");
+(() => {
+  const seccion = document.getElementById("uso-del-tiempo");
+  if (!seccion) return;
 
-if (seccionUsoTiempo) {
-    const selectorDia = seccionUsoTiempo.querySelector("#dia-uso-tiempo");
-    const celdasHoras = seccionUsoTiempo.querySelectorAll("tbody td");
-    const celdasResumen = seccionUsoTiempo.querySelectorAll("tfoot td");
-    const etiquetaSaldo = seccionUsoTiempo.querySelector("tfoot tr:last-child th");
-    const enlaceFinUsoTiempo = seccionUsoTiempo.querySelector(".volver-ejercicios");
+  const selectorDia = document.getElementById("dia-uso-tiempo");
+  const totalHoras = document.getElementById("total-horas");
+  const saldoHoras = document.getElementById("saldo-horas");
+  const etiquetaSaldo = document.getElementById("etiqueta-saldo-horas");
+  const aviso = document.getElementById("aviso-horas");
+  const botonTerminar = document.getElementById("terminar-registro-horas");
+  const reflexion = document.getElementById("reflexion-registro-horas");
+  const tituloReflexion = document.getElementById("titulo-reflexion-horas");
 
-    const claveRegistro = "horario-claro-uso-del-tiempo";
-    const claveCompletado = "uso-del-tiempo-completo";
-    const camposHoras = [];
+  const claveRegistro = "horario-claro-uso-del-tiempo";
+  const formatoHoras = new Intl.NumberFormat("es-MX", {
+    maximumFractionDigits: 2
+  });
 
-    const formatoHoras = new Intl.NumberFormat("es-MX", {
-        maximumFractionDigits: 2
+  const camposHoras = [];
+
+  function leerRegistro() {
+    return JSON.parse(localStorage.getItem(claveRegistro) || "{}");
+  }
+
+  function guardarDia() {
+    const registro = leerRegistro();
+    registro[selectorDia.value] = camposHoras.map(campo => campo.value);
+    localStorage.setItem(claveRegistro, JSON.stringify(registro));
+  }
+
+  function resumirDia() {
+    let total = 0;
+    let camposValidos = true;
+
+    for (const campo of camposHoras) {
+      if (!campo.validity.valid) camposValidos = false;
+      if (Number.isFinite(campo.valueAsNumber)) {
+        total += campo.valueAsNumber;
+      }
+    }
+
+    // Evita que la suma de horas decimales muestre un exceso por redondeo.
+    total = Math.round(total * 1000000) / 1000000;
+
+    return {
+      total,
+      camposValidos,
+      puedeTerminar: camposValidos && total > 0 && total <= 24
+    };
+  }
+
+  function actualizarPantalla() {
+    const estado = resumirDia();
+    const exceso = estado.total > 24;
+
+    reflexion.hidden = true;
+    botonTerminar.hidden = false;
+    botonTerminar.disabled = !estado.puedeTerminar;
+
+    etiquetaSaldo.textContent = exceso
+      ? "Horas por encima de 24"
+      : "Horas sin registrar";
+
+    if (estado.camposValidos) {
+      totalHoras.textContent = formatoHoras.format(estado.total) + " h";
+      saldoHoras.textContent = formatoHoras.format(Math.abs(24 - estado.total)) + " h";
+    } else {
+      totalHoras.textContent = "—";
+      saldoHoras.textContent = "—";
+    }
+
+    if (exceso) {
+      aviso.textContent =
+        "¡Ups, Pantera! El día tiene 24 horas. Revisa las horas de tus actividades antes de terminar.";
+    } else if (!estado.camposValidos) {
+      aviso.textContent = "Ingresa una cantidad entre 0 y 24 horas en cada actividad.";
+    } else {
+      aviso.textContent = "";
+    }
+
+    return estado;
+  }
+
+  function cargarDia() {
+    const horasDelDia = leerRegistro()[selectorDia.value] || [];
+
+    camposHoras.forEach((campo, indice) => {
+      campo.value = horasDelDia[indice] ?? "";
     });
 
-    function leerRegistro() {
-        return JSON.parse(localStorage.getItem(claveRegistro) || "{}");
-    }
+    actualizarPantalla();
+  }
 
-    function guardarDia() {
-        const registro = leerRegistro();
+  for (const celda of seccion.querySelectorAll("tbody td")) {
+    const categoria = celda.previousElementSibling.textContent.trim();
+    const campo = document.createElement("input");
 
-        registro[selectorDia.value] = camposHoras.map(function (campo) {
-            return campo.value;
-        });
+    campo.type = "number";
+    campo.min = "0";
+    campo.max = "24";
+    campo.step = "any";
+    campo.inputMode = "decimal";
+    campo.style.width = "5rem";
+    campo.setAttribute("aria-label", "Horas de " + categoria);
 
-        localStorage.setItem(claveRegistro, JSON.stringify(registro));
-    }
+    celda.replaceChildren(campo);
+    camposHoras.push(campo);
 
-    function cargarDia() {
-        const registro = leerRegistro();
-        const horasDelDia = registro[selectorDia.value] || [];
-
-        camposHoras.forEach(function (campo, indice) {
-            campo.value = horasDelDia[indice] ?? "";
-        });
-
-        actualizarResumen();
-    }
-
-    function calcularTotal() {
-        let total = 0;
-
-        for (const campo of camposHoras) {
-            if (!campo.validity.valid) return null;
-
-            if (campo.value !== "") {
-                total += campo.valueAsNumber;
-            }
-        }
-
-        return total;
-    }
-
-    function puedeCompletarDia(total) {
-        if (total === null || total <= 0) return false;
-
-        // Evita que la suma de decimales, por ejemplo 23.1 + 0.9,
-        // supere las 24 horas únicamente por precisión numérica.
-        return total <= 24 + 1e-12;
-    }
-
-    function actualizarResumen() {
-        const total = calcularTotal();
-
-        enlaceFinUsoTiempo.textContent = puedeCompletarDia(total)
-            ? "Completar y volver al inicio"
-            : "← Volver al inicio";
-
-        if (total === null) {
-            celdasResumen[0].textContent = "—";
-            celdasResumen[1].textContent = "—";
-            etiquetaSaldo.textContent = "Horas sin registrar";
-            return;
-        }
-
-        const excedeElDia = total > 24 + 1e-12;
-        const saldo = Math.abs(24 - total);
-
-        celdasResumen[0].textContent = formatoHoras.format(total) + " h";
-        celdasResumen[1].textContent = formatoHoras.format(saldo) + " h";
-        etiquetaSaldo.textContent = excedeElDia
-            ? "Horas por encima de 24"
-            : "Horas sin registrar";
-    }
-
-    for (const celda of celdasHoras) {
-        const campo = document.createElement("input");
-        const categoria = celda.previousElementSibling.textContent.trim();
-
-        campo.type = "number";
-        campo.min = "0";
-        campo.max = "24";
-        campo.step = "any";
-        campo.inputMode = "decimal";
-        campo.style.width = "5rem";
-        campo.setAttribute("aria-label", "Horas de " + categoria);
-
-        celda.replaceChildren(campo);
-        camposHoras.push(campo);
-
-        campo.addEventListener("input", function () {
-            actualizarResumen();
-
-            if (camposHoras.every(function (entrada) {
-                return entrada.validity.valid;
-            })) {
-                guardarDia();
-            }
-        });
-
-        campo.addEventListener("change", function () {
-            campo.reportValidity();
-        });
-    }
-
-    selectorDia.addEventListener("change", cargarDia);
-
-    enlaceFinUsoTiempo.addEventListener("click", function () {
-        if (puedeCompletarDia(calcularTotal())) {
-            guardarDia();
-            localStorage.setItem(claveCompletado, "si");
-        }
+    campo.addEventListener("input", () => {
+      const estado = actualizarPantalla();
+      if (estado.camposValidos) guardarDia();
     });
 
-    window.addEventListener("pageshow", cargarDia);
-    cargarDia();
-}
+    campo.addEventListener("change", () => {
+      campo.reportValidity();
+    });
+  }
+
+  selectorDia.addEventListener("change", cargarDia);
+
+  botonTerminar.addEventListener("click", () => {
+    if (!resumirDia().puedeTerminar) {
+      actualizarPantalla();
+      return;
+    }
+
+    guardarDia();
+    localStorage.setItem("uso-del-tiempo-completo", "si");
+
+    aviso.textContent = "";
+    botonTerminar.hidden = true;
+    reflexion.hidden = false;
+    tituloReflexion.focus();
+  });
+
+  window.addEventListener("pageshow", cargarDia);
+  cargarDia();
+})();

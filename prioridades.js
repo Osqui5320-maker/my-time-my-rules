@@ -1,70 +1,121 @@
-const formularioPrioridades = document.getElementById("form-prioridades");
-const listaPrioridades = document.getElementById("lista-prioridades");
-const mensajePrioridades = document.getElementById("prioridades-vacias");
+(() => {
+  const formulario = document.getElementById("form-prioridades");
+  if (!formulario) return;
 
-const cantidadNueva = formularioPrioridades.elements.cantidad;
-const unidadNueva = formularioPrioridades.elements.unidad;
+  const lista = document.getElementById("lista-prioridades");
+  const mensajeVacio = document.getElementById("prioridades-vacias");
+  const aviso = document.getElementById("aviso-prioridades");
+  const campos = formulario.elements;
+  const clave = "horario-claro-prioridades";
 
-const clavePrioridades = "horario-claro-prioridades";
-const prioridades = JSON.parse(localStorage.getItem(clavePrioridades) || "[]");
-
-function guardarPrioridades() {
-  localStorage.setItem(clavePrioridades, JSON.stringify(prioridades));
-}
-
-function mostrarMatrizPrioridades() {
-  const matriz = document.querySelector(".perfil-matriz");
-
-  if (!matriz) return;
-
-  const cuadrantes = {
-    "si-si": matriz.querySelector(".perfil-hacer ul"),
-    "si-no": matriz.querySelector(".perfil-decidir ul"),
-    "no-si": matriz.querySelector(".perfil-delegar ul"),
-    "no-no": matriz.querySelector(".perfil-eliminar ul")
-  };
-
-  for (const lista of Object.values(cuadrantes)) {
-    lista?.replaceChildren();
+  function hoyLocal() {
+    const hoy = new Date();
+    const mes = String(hoy.getMonth() + 1).padStart(2, "0");
+    const dia = String(hoy.getDate()).padStart(2, "0");
+    return `${hoy.getFullYear()}-${mes}-${dia}`;
   }
 
-  for (const prioridad of prioridades) {
-    const clave = prioridad.importancia + "-" + prioridad.urgencia;
-    const lista = cuadrantes[clave];
+  function guardar(prioridades) {
+    localStorage.setItem(clave, JSON.stringify(prioridades));
+  }
 
-    if (lista) {
-      const actividad = document.createElement("li");
-      actividad.textContent = prioridad.actividad;
-      lista.appendChild(actividad);
+  function leer() {
+    const prioridades = JSON.parse(localStorage.getItem(clave) || "[]");
+    let cambios = false;
+
+    for (const prioridad of prioridades) {
+      if (!prioridad.id) {
+        prioridad.id = crypto.randomUUID();
+        cambios = true;
+      }
+      if (!prioridad.fecha) {
+        prioridad.fecha = hoyLocal();
+        cambios = true;
+      }
+    }
+
+    if (cambios) guardar(prioridades);
+    return prioridades;
+  }
+
+  function modificar(id, cambios) {
+    const prioridades = leer();
+    const prioridad = prioridades.find(item => item.id === id);
+    if (!prioridad) {
+      mostrarPrioridades();
+      return false;
+    }
+
+    Object.assign(prioridad, cambios);
+    guardar(prioridades);
+    return true;
+  }
+
+  function mostrarMatriz() {
+    const cuadrantes = {
+      "si-si": document.querySelector(".perfil-hacer ul"),
+      "si-no": document.querySelector(".perfil-decidir ul"),
+      "no-si": document.querySelector(".perfil-delegar ul"),
+      "no-no": document.querySelector(".perfil-eliminar ul")
+    };
+
+    for (const cuadrante of Object.values(cuadrantes)) {
+      cuadrante.replaceChildren();
+    }
+
+    for (const prioridad of leer()) {
+      const cuadrante = cuadrantes[prioridad.importancia + "-" + prioridad.urgencia];
+      if (!cuadrante) continue;
+
+      const item = document.createElement("li");
+      item.textContent = prioridad.actividad;
+      cuadrante.append(item);
     }
   }
-}
 
-function mostrarPrioridades() {
-  listaPrioridades.replaceChildren();
-  mensajePrioridades.hidden = prioridades.length > 0;
+  function configurarCantidad(campo, unidad) {
+    const enHoras = unidad === "horas";
+    campo.min = enHoras ? "0.0166" : "1";
+    campo.max = enHoras ? "24" : "1440";
+    campo.step = enHoras ? "any" : "1";
+    campo.placeholder = enHoras ? "Ej. 1.5" : "Ej. 90";
+  }
 
-  prioridades.forEach(function (prioridad, indice) {
-    const elemento = document.createElement("li");
+  function textoDuracion(minutos) {
+    const horas = Math.floor(minutos / 60);
+    const resto = minutos % 60;
+    if (!horas) return `${resto} min`;
+    if (!resto) return `${horas} h`;
+    return `${horas} h ${resto} min`;
+  }
 
-    elemento.innerHTML = `
+  function crearTarjeta(prioridad) {
+    const item = document.createElement("li");
+
+    item.innerHTML = `
       <h3></h3>
-
-      <button type="button" class="eliminar-prioridad"
-        aria-label="Eliminar prioridad" title="Eliminar prioridad">
+      <button class="eliminar-prioridad" type="button" title="Eliminar prioridad">
         <span aria-hidden="true">×</span>
       </button>
 
       <p class="tiempo-prioridad"></p>
 
       <div class="editar-tiempo-prioridad">
-        <label>
-          Cambiar tiempo previsto
+        <label>Fecha en el calendario
+          <input class="fecha-programada" type="date" required>
+        </label>
+        <label>Hora de inicio (opcional)
+          <input class="hora-programada" type="time">
+        </label>
+      </div>
+
+      <p><a class="ver-calendario">Ver en el calendario</a></p>
+
+      <div class="editar-tiempo-prioridad">
+        <label>Cambiar tiempo previsto
           <input class="cantidad-prioridad" type="number" required>
         </label>
-
-        <label>
-          Unidad
+        <label>Unidad
           <select class="unidad-prioridad">
             <option value="minutos">Minutos</option>
             <option value="horas">Horas</option>
@@ -72,28 +123,19 @@ function mostrarPrioridades() {
         </label>
       </div>
 
-      <button type="button" class="subir-prioridad">
-        ↑ Aumentar tiempo
-      </button>
-
-      <button type="button" class="bajar-prioridad">
-        ↓ Reducir tiempo
-      </button>
+      <button class="subir-prioridad" type="button">↑ Aumentar tiempo</button>
+      <button class="bajar-prioridad" type="button">↓ Reducir tiempo</button>
 
       <fieldset class="clasificacion-prioridad">
         <legend>Clasificar en la matriz</legend>
-
-        <label>
-          Importancia
+        <label>Importancia
           <select class="importancia-prioridad">
             <option value="">Selecciona</option>
             <option value="si">Importante</option>
             <option value="no">No importante</option>
           </select>
         </label>
-
-        <label>
-          Urgencia
+        <label>Urgencia
           <select class="urgencia-prioridad">
             <option value="">Selecciona</option>
             <option value="si">Urgente</option>
@@ -102,208 +144,201 @@ function mostrarPrioridades() {
         </label>
       </fieldset>
 
-      <div class="actividad-formulario">
-        <label>
-          ¿Te alcanzó el tiempo?
+      <div class="actividad-formulario revision-prioridad" hidden>
+        <label>¿Te alcanzó el tiempo?
           <select>
             <option value="">Pendiente de revisar</option>
-            <option value="si">Sí</option>
-            <option value="no">No</option>
+            <option value="si">Sí, me alcanzó</option>
+            <option value="no">Necesité más tiempo</option>
+            <option value="sobro">Me sobró tiempo</option>
           </select>
         </label>
-
-        <label>
-          Observación
+        <label>Observación
           <textarea rows="2"></textarea>
         </label>
       </div>
     `;
 
-    elemento.querySelector("h3").textContent = prioridad.actividad;
+    item.querySelector("h3").textContent = prioridad.actividad;
 
-    const tiempo = elemento.querySelector(".tiempo-prioridad");
-    const campoCantidad = elemento.querySelector(".cantidad-prioridad");
-    const unidad = elemento.querySelector(".unidad-prioridad");
+    const fecha = item.querySelector(".fecha-programada");
+    const hora = item.querySelector(".hora-programada");
+    const enlace = item.querySelector(".ver-calendario");
 
-    const minutosGuardados = Math.round(prioridad.horas * 60);
+    fecha.value = prioridad.fecha;
+    hora.value = prioridad.hora || "";
 
-    unidad.value = minutosGuardados >= 60 && minutosGuardados % 30 === 0
-      ? "horas"
-      : "minutos";
-
-    function cargarCantidad() {
-      const enHoras = unidad.value === "horas";
-      const minutos = Math.round(prioridad.horas * 60);
-
-      campoCantidad.min = enHoras ? "0.0166" : "1";
-      campoCantidad.max = enHoras ? "24" : "1440";
-      campoCantidad.step = enHoras ? "any" : "1";
-
-      campoCantidad.value = enHoras
-        ? String(Number((minutos / 60).toFixed(4)))
-        : String(minutos);
+    function actualizarEnlace() {
+      enlace.href = "calendario.html?fecha=" + fecha.value + "#actividades";
     }
 
-    function mostrarTiempoPrevisto() {
-      const totalMinutos = Math.round(prioridad.horas * 60);
-      const horas = Math.floor(totalMinutos / 60);
-      const minutos = totalMinutos % 60;
-
-      let duracion = totalMinutos + " min";
-
-      if (horas > 0) {
-        duracion = horas + " h";
-
-        if (minutos > 0) {
-          duracion += " " + minutos + " min";
-        }
+    function guardarHorario() {
+      if (!fecha.reportValidity()) {
+        fecha.value = prioridad.fecha;
+        return;
       }
 
-      tiempo.textContent = "Tiempo previsto al día: " + duracion;
+      if (modificar(prioridad.id, { fecha: fecha.value, hora: hora.value })) {
+        prioridad.fecha = fecha.value;
+        prioridad.hora = hora.value;
+        actualizarEnlace();
+      }
     }
 
-    unidad.addEventListener("change", cargarCantidad);
+    actualizarEnlace();
+    fecha.addEventListener("change", guardarHorario);
+    hora.addEventListener("change", guardarHorario);
 
-    campoCantidad.addEventListener("change", function () {
-      if (!campoCantidad.reportValidity()) {
-        cargarCantidad();
+    const tiempo = item.querySelector(".tiempo-prioridad");
+    const cantidad = item.querySelector(".cantidad-prioridad");
+    const unidad = item.querySelector(".unidad-prioridad");
+
+    let minutos = Math.round(prioridad.horas * 60);
+    unidad.value = minutos >= 60 && minutos % 30 === 0 ? "horas" : "minutos";
+
+    function mostrarTiempo() {
+      configurarCantidad(cantidad, unidad.value);
+      cantidad.value = unidad.value === "horas"
+        ? String(Number((minutos / 60).toFixed(4)))
+        : String(minutos);
+      tiempo.textContent = "Tiempo previsto al día: " + textoDuracion(minutos);
+    }
+
+    function guardarMinutos(nuevosMinutos) {
+      const ajustados = Math.max(1, Math.min(1440, nuevosMinutos));
+      if (modificar(prioridad.id, { horas: ajustados / 60 })) {
+        minutos = ajustados;
+        mostrarTiempo();
+      }
+    }
+
+    unidad.addEventListener("change", mostrarTiempo);
+
+    cantidad.addEventListener("change", () => {
+      if (!cantidad.reportValidity()) {
+        mostrarTiempo();
         return;
       }
 
       const factor = unidad.value === "horas" ? 60 : 1;
-      const minutos = Math.round(campoCantidad.valueAsNumber * factor);
-
-      prioridad.horas = minutos / 60;
-      guardarPrioridades();
-      cargarCantidad();
-      mostrarTiempoPrevisto();
+      guardarMinutos(Math.round(cantidad.valueAsNumber * factor));
     });
 
-    cargarCantidad();
-    mostrarTiempoPrevisto();
+    item.querySelector(".subir-prioridad").addEventListener("click", () => {
+      guardarMinutos(minutos + (unidad.value === "horas" ? 60 : 1));
+    });
 
-    const subir = elemento.querySelector(".subir-prioridad");
-    const bajar = elemento.querySelector(".bajar-prioridad");
+    item.querySelector(".bajar-prioridad").addEventListener("click", () => {
+      guardarMinutos(minutos - (unidad.value === "horas" ? 60 : 1));
+    });
 
-    function ajustarTiempoPrevisto(direccion) {
-      const minutosActuales = Math.round(prioridad.horas * 60);
-      const paso = unidad.value === "horas" ? 60 : 1;
+    mostrarTiempo();
 
-      const minutos = Math.max(
-        1,
-        Math.min(1440, minutosActuales + direccion * paso)
-      );
+    const importancia = item.querySelector(".importancia-prioridad");
+    const urgencia = item.querySelector(".urgencia-prioridad");
+    importancia.value = prioridad.importancia || "";
+    urgencia.value = prioridad.urgencia || "";
 
-      prioridad.horas = minutos / 60;
-      guardarPrioridades();
-      cargarCantidad();
-      mostrarTiempoPrevisto();
+    function clasificar() {
+      modificar(prioridad.id, {
+        importancia: importancia.value,
+        urgencia: urgencia.value
+      });
+      mostrarMatriz();
     }
 
-    subir.addEventListener("click", function () {
-      ajustarTiempoPrevisto(1);
+    importancia.addEventListener("change", clasificar);
+    urgencia.addEventListener("change", clasificar);
+
+    const panelRevision = item.querySelector(".revision-prioridad");
+    const revision = panelRevision.querySelector("select");
+    const observacion = panelRevision.querySelector("textarea");
+
+    panelRevision.hidden = prioridad.realizada !== true;
+    revision.value = prioridad.revision || "";
+    observacion.value = prioridad.observacion || "";
+
+    revision.addEventListener("change", () => {
+      modificar(prioridad.id, { revision: revision.value });
     });
 
-    bajar.addEventListener("click", function () {
-      ajustarTiempoPrevisto(-1);
+    observacion.addEventListener("input", () => {
+      modificar(prioridad.id, { observacion: observacion.value });
     });
 
-    const revision = elemento.querySelector(".actividad-formulario select");
-    const observacion = elemento.querySelector("textarea");
-
-    revision.value = prioridad.revision ?? "";
-    observacion.value = prioridad.observacion ?? "";
-
-    revision.addEventListener("change", function () {
-      prioridad.revision = revision.value;
-      guardarPrioridades();
-    });
-
-    observacion.addEventListener("input", function () {
-      prioridad.observacion = observacion.value;
-      guardarPrioridades();
-    });
-
-    const eliminar = elemento.querySelector(".eliminar-prioridad");
+    const eliminar = item.querySelector(".eliminar-prioridad");
     eliminar.setAttribute("aria-label", "Eliminar " + prioridad.actividad);
 
-    eliminar.addEventListener("click", function () {
-      const confirmar = window.confirm(
-        "¿Eliminar «" + prioridad.actividad + "»?\n" + tiempo.textContent
-      );
-
-      if (!confirmar) return;
-
-      prioridades.splice(indice, 1);
-      guardarPrioridades();
+    eliminar.addEventListener("click", () => {
+      if (!confirm(`¿Eliminar «${prioridad.actividad}» también del calendario?`)) return;
+      guardar(leer().filter(fila => fila.id !== prioridad.id));
       mostrarPrioridades();
     });
 
-    const importancia = elemento.querySelector(".importancia-prioridad");
-    const urgencia = elemento.querySelector(".urgencia-prioridad");
-
-    importancia.value = prioridad.importancia ?? "";
-    urgencia.value = prioridad.urgencia ?? "";
-
-    function guardarClasificacion() {
-      prioridad.importancia = importancia.value;
-      prioridad.urgencia = urgencia.value;
-
-      guardarPrioridades();
-      mostrarMatrizPrioridades();
-    }
-
-    importancia.addEventListener("change", guardarClasificacion);
-    urgencia.addEventListener("change", guardarClasificacion);
-
-    listaPrioridades.appendChild(elemento);
-  });
-
-  mostrarMatrizPrioridades();
-}
-
-function ajustarCampoTiempoNuevo() {
-  const enHoras = unidadNueva.value === "horas";
-
-  cantidadNueva.min = enHoras ? "0.0166" : "1";
-  cantidadNueva.max = enHoras ? "24" : "1440";
-  cantidadNueva.step = enHoras ? "any" : "1";
-  cantidadNueva.placeholder = enHoras ? "Ej. 1.5" : "Ej. 90";
-}
-
-unidadNueva.addEventListener("change", ajustarCampoTiempoNuevo);
-
-formularioPrioridades.addEventListener("submit", function (evento) {
-  evento.preventDefault();
-
-  const campoActividad = formularioPrioridades.elements.actividad;
-  const actividad = campoActividad.value.trim();
-
-  if (actividad === "") {
-    campoActividad.value = "";
-    campoActividad.reportValidity();
-    return;
+    return item;
   }
 
-  const factor = unidadNueva.value === "horas" ? 60 : 1;
-  const minutos = Math.round(cantidadNueva.valueAsNumber * factor);
+  function mostrarPrioridades() {
+    const prioridades = leer();
+    mensajeVacio.hidden = prioridades.length > 0;
+    lista.replaceChildren();
 
-  prioridades.push({
-    actividad: actividad,
-    horas: minutos / 60,
-    importancia: "",
-    urgencia: "",
-    revision: "",
-    observacion: ""
+    for (const prioridad of prioridades) {
+      lista.append(crearTarjeta(prioridad));
+    }
+
+    mostrarMatriz();
+  }
+
+  campos.unidad.addEventListener("change", () => {
+    configurarCantidad(campos.cantidad, campos.unidad.value);
   });
 
-  guardarPrioridades();
+  formulario.addEventListener("submit", evento => {
+    evento.preventDefault();
+
+    const actividad = campos.actividad.value.trim();
+    if (!actividad) {
+      campos.actividad.value = "";
+      campos.actividad.reportValidity();
+      return;
+    }
+
+    if (!formulario.reportValidity()) return;
+
+    const factor = campos.unidad.value === "horas" ? 60 : 1;
+    const minutos = Math.round(campos.cantidad.valueAsNumber * factor);
+    const prioridades = leer();
+
+    prioridades.push({
+      id: crypto.randomUUID(),
+      actividad,
+      fecha: campos.fecha.value,
+      hora: campos.hora.value,
+      horas: minutos / 60,
+      importancia: "",
+      urgencia: "",
+      realizada: false,
+      revision: "",
+      observacion: ""
+    });
+
+    guardar(prioridades);
+    mostrarPrioridades();
+
+    aviso.textContent = "Prioridad guardada. Ya puedes verla en el calendario.";
+    formulario.reset();
+    campos.fecha.value = hoyLocal();
+    configurarCantidad(campos.cantidad, campos.unidad.value);
+    campos.actividad.focus();
+  });
+
+  campos.fecha.value ||= hoyLocal();
+  configurarCantidad(campos.cantidad, campos.unidad.value);
   mostrarPrioridades();
 
-  formularioPrioridades.reset();
-  ajustarCampoTiempoNuevo();
-  campoActividad.focus();
-});
-
-ajustarCampoTiempoNuevo();
-mostrarPrioridades();
+  window.addEventListener("pageshow", mostrarPrioridades);
+  window.addEventListener("storage", evento => {
+    if (evento.key === clave || evento.key === null) mostrarPrioridades();
+  });
+})();

@@ -1846,3 +1846,54 @@ a.perfil-continuar {
   cursor: not-allowed;
   text-decoration: none;
 }
+
+/* Selector de «¿Te alcanzó el tiempo?» */
+#lista-actividades .calendario-actividad select,
+#lista-prioridades .revision-prioridad select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 20rem;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 8px 12px;
+
+  font: inherit;
+  color: #182d4d;
+  background-color: #fff;
+  border: 1px solid #929eae;
+  border-radius: 8px;
+
+  color-scheme: light;
+  appearance: auto;
+  cursor: pointer;
+}
+
+#lista-actividades .calendario-actividad select:focus-visible,
+#lista-prioridades .revision-prioridad select:focus-visible {
+  outline: 3px solid #28558a;
+  outline-offset: 2px;
+}
+
+.consejo-prioridades {
+  margin: 1rem 0 1.25rem;
+  padding: 1rem 1.25rem;
+  background-color: #faf6ed;
+  border-left: 4px solid #ac905a;
+  border-radius: 8px;
+  color: #182d4d;
+}
+
+.consejo-prioridades h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.consejo-prioridades p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.consejo-prioridades p + p {
+  margin-top: 0.5rem;
+}

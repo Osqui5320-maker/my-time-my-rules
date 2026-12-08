@@ -1,6 +1,5 @@
 <!doctype html>
 <html lang="es">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,24 +10,38 @@
   <link rel="stylesheet" href="estilos.css">
 
   <style>
-    /* Al entrar desde Uso del tiempo, mostrar solo el registro de horas. */
-    .perfil:has(> #uso-del-tiempo:target) > :not(#uso-del-tiempo) {
+    .perfil:has(> #uso-del-tiempo:target) > :not(#uso-del-tiempo),
+    .perfil:has(:is(#matriz, #prioridades):target) > :not(#prioridades),
+    .perfil:has(> #mi-estilo:target) > :not(#mi-estilo),
+    #resultado-matriz:not(:has(ul > li)),
+    #uso-del-tiempo [hidden],
+    #lista-prioridades [hidden] {
       display: none;
     }
 
-    /* Ambas rutas abren el formulario de prioridades y su resultado. */
-    .perfil:has(:is(#matriz, #prioridades):target) > :not(#prioridades) {
-      display: none;
+    #uso-del-tiempo .instruccion-tiempo {
+      margin: 12px 0 16px;
     }
 
-    /* Mostrar la matriz cuando haya al menos una actividad clasificada. */
-    #resultado-matriz:not(:has(ul > li)) {
-      display: none;
+    #aviso-horas {
+      margin: 0;
     }
 
-    /* Al abrir Ver mis resultados, mostrar solo el estilo de organización. */
-    .perfil:has(> #mi-estilo:target) > :not(#mi-estilo) {
-      display: none;
+    #aviso-horas:not(:empty) {
+      margin: 14px 0;
+      padding: 10px 14px;
+      border-left: 4px solid #b7832f;
+      border-radius: 6px;
+      background: #fff4df;
+      color: #654316;
+    }
+
+    .acciones-registro-horas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
     }
   </style>
 </head>
@@ -46,18 +59,19 @@
         <h1>Mi perfil</h1>
       </div>
 
-      <section id="mi-estilo" class="card" aria-labelledby="titulo-estilo">
+      <section class="card" id="mi-estilo" aria-labelledby="titulo-estilo">
         <h2 id="titulo-estilo">Mi estilo de organización</h2>
+
         <a class="btn" href="index.html"
-        style="display: inline-block; margin: 0.5rem 0 1rem;">
-        ← Volver al inicio
-      </a>
-      <iframe
-      id="resultado-estilo"
-      title="Resultado de mi estilo de organización"
-      src="https://script.google.com/a/macros/up.edu.mx/s/AKfycbwihg3v3MYbBChcxGv7X9Lfn8VGrdYGFZjCDwZZwBkk4PvOR2io86xaNciss7oDaQSF/exec"
-      style="display: block; width: 100%; height: 18rem; border: 0;">
-      </iframe>
+          style="display: inline-block; margin: 0.5rem 0 1rem;">
+          ← Volver al inicio
+        </a>
+
+        <iframe id="resultado-estilo"
+          title="Resultado de mi estilo de organización"
+          src="https://script.google.com/a/macros/up.edu.mx/s/AKfycbwihg3v3MYbBChcxGv7X9Lfn8VGrdYGFZjCDwZZwBkk4PvOR2io86xaNciss7oDaQSF/exec"
+          style="display: block; width: 100%; height: 18rem; border: 0;">
+        </iframe>
       </section>
 
       <section class="card perfil-tips" aria-labelledby="titulo-tips">
@@ -68,8 +82,8 @@
       <section class="card" id="uso-del-tiempo" aria-labelledby="titulo-uso-del-tiempo">
         <h2 id="titulo-uso-del-tiempo">Uso del tiempo</h2>
 
-        <p class="reflexion-tiempo">
-          ¿Cuál tiempo vas a ajustar para aprovechar las horas que te quedaron libres al día?
+        <p class="instruccion-tiempo" id="instruccion-uso-tiempo">
+          En la siguiente tabla asigna las horas que le dedicas a cada actividad en un día (24 horas).
         </p>
 
         <label for="dia-uso-tiempo">Día de la semana</label>
@@ -83,7 +97,9 @@
           <option value="domingo">Domingo</option>
         </select>
 
-        <table class="tabla-horario">
+        <table class="tabla-horario"
+          aria-labelledby="titulo-uso-del-tiempo"
+          aria-describedby="instruccion-uso-tiempo">
           <thead>
             <tr>
               <th scope="col">Categoría</th>
@@ -102,21 +118,51 @@
             <tr><th scope="row">Actividades sociales</th><td></td></tr>
             <tr><th scope="row">Actividades deportivas</th><td></td></tr>
             <tr><th scope="row">Varios</th><td></td></tr>
+            <tr><th scope="row">Actividades deportivas</th><td></td></tr>
+            <tr><th scope="row">Varios</th><td></td></tr>
+            <tr><th scope="row">Trabajo</th><td></td></tr>
           </tbody>
 
           <tfoot>
             <tr>
               <th scope="row">Horas registradas</th>
-              <td>0 h</td>
+              <td id="total-horas">0 h</td>
             </tr>
             <tr>
-              <th scope="row">Horas sin registrar</th>
-              <td>24 h</td>
+              <th scope="row" id="etiqueta-saldo-horas">Horas sin registrar</th>
+              <td id="saldo-horas">24 h</td>
             </tr>
           </tfoot>
         </table>
 
-        <a class="volver-ejercicios" href="index.html">← Volver al inicio</a>
+        <p id="aviso-horas" role="status" aria-live="polite"></p>
+
+        <aside class="consejo-prioridades" id="reflexion-registro-horas"
+          aria-labelledby="titulo-reflexion-horas" hidden>
+          <h3 id="titulo-reflexion-horas" tabindex="-1">Pantonio te recomienda</h3>
+
+          <p>
+            ¡Muy bien, Pantera! Ya registraste tus horas. Mira tu tabla:
+            <strong>¿a qué actividad dedicaste más tiempo del que imaginabas?</strong>
+          </p>
+
+          <p>
+            Descansar, divertirte y pasar tiempo con tus amigos también cuenta.
+            Pensando en lo que quieres lograr,
+            <strong>¿qué te gustaría mantener y qué ajustarías mañana?</strong>
+          </p>
+
+          <p>Vuelve mañana a registrar tus horas y compara cómo cambió tu día.</p>
+        </aside>
+
+        <div class="acciones-registro-horas">
+          <button class="btn" id="terminar-registro-horas" type="button"
+            aria-controls="reflexion-registro-horas" disabled>
+            Terminar registro
+          </button>
+
+          <a class="volver-ejercicios" href="index.html">← Volver al inicio</a>
+        </div>
       </section>
 
       <section class="card" id="prioridades" aria-labelledby="titulo-prioridades">
@@ -124,15 +170,31 @@
           <h2 id="titulo-prioridades">Prioridades y revisión semanal</h2>
         </div>
 
-        <p>
-          Ordena tus actividades según su importancia y urgencia para identificar
-          cuáles requieren atención inmediata, cuáles debes programar durante la
-          semana y a cuáles necesitas dedicar más tiempo.
-        </p>
+        <aside class="consejo-prioridades" aria-labelledby="titulo-consejo-prioridades">
+          <h3 id="titulo-consejo-prioridades">Pantonio te recomienda</h3>
+
+          <p>
+            Imagina que mañana tienes un examen y tu celular no deja de sonar.
+            ¿Qué necesita tu atención primero?
+          </p>
+
+          <p>
+            Elige una actividad y pregúntate:
+            <strong>¿Qué tan importante es para mí?</strong> y
+            <strong>¿qué tan pronto necesito hacerla?</strong>
+            Regístrala abajo y usa tus respuestas para ubicarla en la matriz.
+          </p>
+        </aside>
 
         <form id="form-prioridades" class="actividad-formulario">
           <label for="nombre-prioridad">Actividad</label>
           <input id="nombre-prioridad" name="actividad" type="text" required>
+
+          <label for="fecha-prioridad">¿Qué día la vas a realizar?</label>
+          <input id="fecha-prioridad" name="fecha" type="date" required>
+
+          <label for="hora-prioridad">Hora de inicio <small>(opcional)</small></label>
+          <input id="hora-prioridad" name="hora" type="time">
 
           <label for="cantidad-nueva-prioridad">Tiempo previsto al día</label>
           <input id="cantidad-nueva-prioridad" name="cantidad" type="number"
@@ -144,9 +206,7 @@
             <option value="horas">Horas</option>
           </select>
 
-          <button class="actividad-guardar" type="submit">
-            Agregar prioridad
-          </button>
+          <button class="actividad-guardar" type="submit">Agregar prioridad</button>
         </form>
 
         <p id="prioridades-vacias">Aún no has agregado prioridades.</p>
@@ -209,14 +269,10 @@
   <script src="prioridades.js"></script>
 
   <script>
-    const botonCompletarMatriz = document.getElementById("completar-prioridades");
-
-    botonCompletarMatriz.addEventListener("click", function () {
-      const lista = document.getElementById("lista-prioridades");
-      const aviso = document.getElementById("aviso-prioridades");
-
-      if (lista.querySelector("li") === null) {
-        aviso.textContent = "Agrega al menos una prioridad para continuar.";
+    document.getElementById("completar-prioridades").addEventListener("click", function () {
+      if (!document.querySelector("#lista-prioridades > li")) {
+        document.getElementById("aviso-prioridades").textContent =
+          "Agrega al menos una prioridad para continuar.";
         return;
       }
 
@@ -227,5 +283,4 @@
 
   <script src="navegacion.js"></script>
 </body>
-
 </html>

@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Inicio | My time, My rules</title>
 
   <link rel="stylesheet"
@@ -11,35 +11,226 @@
   <link rel="stylesheet" href="estilos.css">
 
   <style>
+    .inicio .tarjetas-recorrido {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: actividad;
+    }
+
+    .tarjetas-recorrido > li {
+      counter-increment: actividad;
+    }
+
+    .tarjetas-recorrido > li h3::before {
+      content: counter(actividad) ". ";
+    }
+
+    .tarjeta-paso {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      padding: 15px;
+      border: 1px solid #dedbd5;
+      border-radius: 10px;
+      background: #fff;
+      color: #182d4d;
+    }
+
+    .tarjeta-paso[aria-current="step"] {
+      border-color: #ac905a;
+      box-shadow: inset 0 3px 0 #ac905a;
+    }
+
+    .tarjeta-paso[data-bloqueada="true"] {
+      background: #f8f8f7;
+    }
+
+    .tarjeta-paso h3,
+    .tarjeta-paso p {
+      margin: 0;
+    }
+
+    .tarjeta-paso h3 {
+      font-size: 1rem;
+      line-height: 1.35;
+    }
+
+    .tarjeta-paso p {
+      color: #526176;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .acciones-paso {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .acciones-paso .enlace-paso {
+      color: #182d4d;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-underline-offset: 3px;
+    }
+
+    .acciones-paso .enlace-paso[aria-disabled="true"] {
+      color: #626974;
+      text-decoration: none;
+      cursor: default;
+    }
+
+    .confirmacion-encuesta {
+      flex-basis: 100%;
+      padding: 10px;
+      border: 1px solid #e4dacb;
+      border-radius: 8px;
+      background: #faf7f1;
+    }
+
+    .confirmacion-encuesta label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      line-height: 1.4;
+    }
+
+    .confirmacion-encuesta input {
+      flex: 0 0 auto;
+      width: 1rem;
+      height: 1rem;
+      margin: 0;
+      accent-color: #182d4d;
+    }
+
+    #ver-resultados {
+      display: inline-block;
+      margin-top: 8px;
+    }
+
+    #ver-resultados[hidden],
+    .acciones-paso [hidden] {
+      display: none;
+    }
+
     .ruta-pantonio {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px 12px;
-      margin: 8px 0 16px;
+      gap: 5px 10px;
+      margin: 8px 0 0;
       padding: 0;
       list-style: none;
-      font-size: 0.9rem;
       color: #526176;
+      font-size: 0.9rem;
     }
 
-    .ruta-pantonio li+li::before {
-      content: "→ ";
+    .ruta-pantonio li + li::before {
+      content: "→";
+      margin-right: 8px;
     }
 
     .ruta-pantonio li[aria-current="step"] {
       color: #182d4d;
       font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: 4px;
     }
 
     .ruta-pantonio .paso-completo::after {
       content: " ✓";
     }
 
-    .inicio-ejercicios .accion-siguiente strong::before,
-    .encuesta-acciones .accion-siguiente::before {
-      content: "➜ ";
+    .inicio .bienvenida-pantonio {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(20px, 4vw, 48px);
+      padding: clamp(20px, 3vw, 36px);
+      border: 1px solid #e4dacb;
+      border-radius: 16px;
+      background: #f2ebdf;
+      color: #182d4d;
+    }
+
+    .bienvenida-pantonio .inicio-portada {
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .bienvenida-pantonio .inicio-portada p:last-child {
+      margin-bottom: 0;
+    }
+
+    .pantonio-acompanante {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      padding-left: clamp(15px, 2vw, 28px);
+      border-left: 1px solid #d6cbb9;
+    }
+
+    .pantonio-acompanante img {
+      display: block;
+      flex: 0 0 auto;
+      width: clamp(95px, 9vw, 140px);
+      height: clamp(145px, 14vw, 195px);
+      object-fit: contain;
+    }
+
+    .pantonio-acompanante .pantonio-globo {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      padding: 15px 17px;
+      border-radius: 15px;
+      background: #fff;
+    }
+
+    .pantonio-globo p {
+      margin: 5px 0 0;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 1050px) {
+      .inicio .tarjetas-recorrido {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .inicio .bienvenida-pantonio {
+        grid-template-columns: 1fr;
+      }
+
+      .pantonio-acompanante {
+        padding: 16px 0 0;
+        border-left: 0;
+        border-top: 1px solid #d6cbb9;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .inicio .tarjetas-recorrido {
+        grid-template-columns: 1fr;
+      }
+
+      .pantonio-acompanante {
+        gap: 10px;
+      }
+
+      .pantonio-acompanante img {
+        width: 82px;
+        height: 130px;
+      }
     }
   </style>
 </head>
@@ -48,46 +239,14 @@
   <div class="app">
     <header class="top encabezado-con-logo">
       <div class="brand">My time, My rules</div>
-      <img class="logo-up" src="./Logo UP.png" alt="Universidad Panamericana, SMART Center, Campus Aguascalientes">
+      <img class="logo-up" src="./Logo UP.png"
+        alt="Universidad Panamericana, SMART Center, Campus Aguascalientes">
     </header>
 
     <main class="inicio">
-      <section class="card inicio-organiza" aria-labelledby="titulo-organiza">
-        <h2 id="titulo-organiza">Organiza tu semana</h2>
-
-        <ol class="ruta-pantonio" aria-label="Recorrido de actividades">
-          <li aria-current="step">Uso del tiempo</li>
-          <li>Encuesta</li>
-          <li>Matriz</li>
-          <li>Calendario</li>
-        </ol>
-
-        <ul class="inicio-ejercicios">
-          <li>
-            <a id="paso-uso-del-tiempo" class="accion-siguiente" href="perfil.html#uso-del-tiempo">
-              <strong>Uso del tiempo</strong>
-              <span>Revisa cuántas horas dedicas a tus actividades.</span>
-            </a>
-          </li>
-
-          <li>
-            <a id="paso-prioridades" class="actividad-bloqueada" data-ruta="perfil.html#prioridades" aria-disabled="true">
-              <strong>Matriz</strong>
-              <span>Ordena tus actividades según su importancia y urgencia.</span>
-            </a>
-          </li>
-
-          <li>
-            <a id="paso-horario" class="actividad-bloqueada" data-ruta="calendario.html" aria-disabled="true">
-              <strong>Calendario</strong>
-              <span>Distribuye tus actividades de lunes a domingo.</span>
-            </a>
-          </li>
-        </ul>
-      </section>
-
-      <div class="inicio-paneles">
-        <section class="inicio-portada" aria-labelledby="titulo-inicio">
+      <!-- Primero, la bienvenida con Pantonio. -->
+      <section class="bienvenida-pantonio" aria-labelledby="titulo-inicio">
+        <div class="inicio-portada">
           <h1 id="titulo-inicio">¡Bienvenido Pantera!</h1>
 
           <p>
@@ -99,44 +258,95 @@
             Para comenzar, debes completar algunas actividades.
             Pantonio te guiará en tu recorrido.
           </p>
+        </div>
 
-          <div class="guia-pantonio">
-            <img id="imagen-pantonio" class="pantonio-imagen" src="./pantonios/pantonio-tiempo.png" alt="">
+        <aside class="pantonio-acompanante" aria-label="Guía de Pantonio">
+          <img id="imagen-pantonio" src="./pantonios/pantonio-tiempo.png" alt="">
 
-            <div class="pantonio-globo">
-              <strong>Pantonio</strong>
-              <p id="instruccion-pantonio" aria-live="polite">
-                Empieza en «Uso del tiempo» y registra cuántas horas dedicas a
-                tus actividades diarias.
-              </p>
-            </div>
+          <div class="pantonio-globo">
+            <strong>Pantonio</strong>
+            <p id="instruccion-pantonio" aria-live="polite">
+              Empieza en «Uso del tiempo» y registra las horas que dedicas a tus actividades.
+            </p>
           </div>
-        </section>
+        </aside>
+      </section>
 
-        <section class="card inicio-encuesta" aria-labelledby="titulo-encuesta">
-          <h2 id="titulo-encuesta">Encuesta</h2>
+      <!-- Debajo, las cuatro actividades del recorrido. -->
+      <section class="card inicio-organiza" aria-labelledby="titulo-organiza">
+        <h2 id="titulo-organiza">Organiza tu semana</h2>
 
-          <p id="descripcion-encuesta">
-            Completa Uso del tiempo para continuar con la encuesta.
-          </p>
+        <ol class="ruta-pantonio" aria-label="Avance del recorrido">
+          <li aria-current="step">Uso del tiempo</li>
+          <li>Encuesta</li>
+          <li>Matriz</li>
+          <li>Calendario</li>
+        </ol>
 
-          <div class="encuesta-acciones">
-            <div id="acceso-resultados" hidden>
-              <a class="btn" href="perfil.html#mi-estilo">
-                Ver mis resultados
+        <ol class="tarjetas-recorrido" aria-label="Actividades del recorrido">
+          <li class="tarjeta-paso" aria-current="step">
+            <h3>Uso del tiempo</h3>
+            <p id="descripcion-uso-tiempo">
+              Revisa cuántas horas dedicas a tus actividades diarias.
+            </p>
+
+            <div class="acciones-paso">
+              <a class="enlace-paso" id="paso-uso-del-tiempo"
+                href="perfil.html#uso-del-tiempo">
+                Registrar mis horas
               </a>
             </div>
-            <a id="responder-encuesta" class="btn actividad-bloqueada" data-ruta="https://forms.gle/PciEby4PAjUAKcrY6"
-              target="_blank" rel="noopener" aria-disabled="true">
-              Responder encuesta
-            </a>
+          </li>
 
-            <button class="btn" id="confirmar-encuesta" type="button" disabled>
-              Ya respondí la encuesta
-            </button>
-          </div>
-        </section>
-      </div>
+          <li class="tarjeta-paso" data-bloqueada="true">
+            <h3>Encuesta</h3>
+            <p id="descripcion-encuesta">
+              Completa Uso del tiempo para descubrir tu estilo de organización.
+            </p>
+
+            <div class="acciones-paso">
+              <a class="enlace-paso" id="entrar-encuesta"
+                target="_blank" rel="noopener" aria-disabled="true">
+                Entrar a la encuesta
+              </a>
+
+              <div class="confirmacion-encuesta" id="bloque-confirmacion" hidden>
+                <label for="confirmar-encuesta">
+                  <input type="checkbox" id="confirmar-encuesta">
+                  Ya respondí la encuesta
+                </label>
+
+                <a class="enlace-paso" id="ver-resultados"
+                  href="perfil.html#mi-estilo" hidden>
+                  Ver mis resultados
+                </a>
+              </div>
+            </div>
+          </li>
+
+          <li class="tarjeta-paso" data-bloqueada="true">
+            <h3>Matriz</h3>
+            <p>Ordena tus actividades según su importancia y urgencia.</p>
+
+            <div class="acciones-paso">
+              <a class="enlace-paso" id="paso-prioridades" aria-disabled="true">
+                Organizar mis prioridades
+              </a>
+            </div>
+          </li>
+
+          <li class="tarjeta-paso" data-bloqueada="true">
+            <h3>Calendario</h3>
+            <p>Elige cuándo harás tus actividades académicas y personales.</p>
+
+            <div class="acciones-paso">
+              <a class="enlace-paso" id="paso-horario" aria-disabled="true">
+                Abrir mi calendario
+              </a>
+            </div>
+          </li>
+        </ol>
+      </section>
     </main>
 
     <nav class="tabs" aria-label="Secciones de My time, My rules">
@@ -145,130 +355,139 @@
         <a class="tab" href="calendario.html">Calendario</a>
         <a class="tab" href="agregar.html">Agregar</a>
         <a class="tab" href="perfil.html">Mi perfil</a>
-        
       </div>
     </nav>
   </div>
 
   <script>
-    const pasos = [
-      {
-        clave: "uso-del-tiempo-completo",
-        enlace: document.getElementById("paso-uso-del-tiempo"),
-        imagen: "pantonio-tiempo.png",
-        mensaje: "Empieza en «Uso del tiempo» y registra cuántas horas dedicas a tus actividades diarias."
-      },
-      {
-        clave: "encuesta-completa",
-        enlace: document.getElementById("responder-encuesta"),
-        imagen: "pantonio-principal.png",
-        mensaje: "Ya identificaste cómo distribuyes tu tiempo. Responde la encuesta y, cuando la envíes, vuelve aquí y pulsa «Ya respondí la encuesta»."
-      },
-      {
-        clave: "prioridades-completo",
-        enlace: document.getElementById("paso-prioridades"),
-        imagen: "pantonio-prioridades.png",
-        mensaje: "Ahora entra a «Matriz» para ordenar tus actividades según su importancia y urgencia."
-      },
-      {
-        clave: "horario-semanal-completo",
-        enlace: document.getElementById("paso-horario"),
-        imagen: "pantonio-horario.png",
-        mensaje: "Entra a «Calendario». Si es tu primera actividad, regístrala para verla en la fecha elegida."
-      }
-    ];
+    (() => {
+      const etapas = document.querySelectorAll(".ruta-pantonio li");
+      const tarjetas = document.querySelectorAll(".tarjetas-recorrido > li");
 
-    const etapas = document.querySelectorAll(".ruta-pantonio li");
-    const confirmarEncuesta = document.getElementById("confirmar-encuesta");
-    const descripcionEncuesta = document.getElementById("descripcion-encuesta");
-    const imagenPantonio = document.getElementById("imagen-pantonio");
-    const mensajePantonio = document.getElementById("instruccion-pantonio");
+      const descripcionUsoTiempo = document.getElementById("descripcion-uso-tiempo");
+      const entrarEncuesta = document.getElementById("entrar-encuesta");
+      const bloqueConfirmacion = document.getElementById("bloque-confirmacion");
+      const confirmar = document.getElementById("confirmar-encuesta");
+      const resultados = document.getElementById("ver-resultados");
+      const descripcion = document.getElementById("descripcion-encuesta");
 
-    function habilitarEnlace(enlace, habilitado) {
-      if (habilitado) {
-        if (enlace.dataset.ruta) {
-          enlace.href = enlace.dataset.ruta;
+      const imagen = document.getElementById("imagen-pantonio");
+      const mensaje = document.getElementById("instruccion-pantonio");
+
+      const pasos = [
+        {
+          clave: "uso-del-tiempo-completo",
+          enlace: document.getElementById("paso-uso-del-tiempo"),
+          ruta: "perfil.html#uso-del-tiempo",
+          imagen: "pantonio-tiempo.png",
+          mensaje: "Empieza en «Uso del tiempo» y registra las horas que dedicas a tus actividades."
+        },
+        {
+          clave: "encuesta-completa",
+          enlace: entrarEncuesta,
+          ruta: "https://forms.gle/PciEby4PAjUAKcrY6",
+          imagen: "pantonio-principal.png",
+          mensaje: "Responde la encuesta con tu cuenta de la UP. Al enviarla, regresa y marca «Ya respondí la encuesta» para consultar tu resultado."
+        },
+        {
+          clave: "prioridades-completo",
+          enlace: document.getElementById("paso-prioridades"),
+          ruta: "perfil.html#matriz",
+          imagen: "pantonio-prioridades.png",
+          mensaje: "Ya puedes ver tu estilo de organización. Para continuar, entra a «Matriz» y clasifica tus actividades."
+        },
+        {
+          clave: "horario-semanal-completo",
+          enlace: document.getElementById("paso-horario"),
+          ruta: "calendario.html",
+          imagen: "pantonio-horario.png",
+          mensaje: "Ahora abre tu calendario. Elige un día y agrega una actividad que quieras incluir en tu semana."
         }
-        enlace.removeAttribute("aria-disabled");
-      } else {
-        enlace.removeAttribute("href");
-        enlace.setAttribute("aria-disabled", "true");
-      }
+      ];
 
-      enlace.classList.toggle("actividad-bloqueada", !habilitado);
-    }
+      function actualizarRecorrido() {
+        const completados = pasos.map(paso =>
+          localStorage.getItem(paso.clave) === "si"
+        );
 
-    function actualizarRecorrido() {
-      const completados = pasos.map(function (paso) {
-        return localStorage.getItem(paso.clave) === "si";
-      });
+        const actual = completados.indexOf(false);
 
-      const pasoActual = completados.indexOf(false);
-      const recorridoCompleto = pasoActual === -1;
+        pasos.forEach((paso, indice) => {
+          const habilitado = actual === -1 || indice <= actual;
+          const esActual = indice === actual;
 
-      pasos.forEach(function (paso, indice) {
-        const esActual = indice === pasoActual;
-        const habilitado = recorridoCompleto || indice <= pasoActual;
-        const etapa = etapas[indice];
+          tarjetas[indice].dataset.bloqueada = String(!habilitado);
+          etapas[indice].classList.toggle("paso-completo", completados[indice]);
 
-        habilitarEnlace(paso.enlace, habilitado);
-        paso.enlace.classList.toggle("accion-siguiente", esActual);
-        etapa.classList.toggle("paso-completo", completados[indice]);
+          for (const elemento of [tarjetas[indice], etapas[indice]]) {
+            if (esActual) {
+              elemento.setAttribute("aria-current", "step");
+            } else {
+              elemento.removeAttribute("aria-current");
+            }
+          }
 
-        if (esActual) {
-          etapa.setAttribute("aria-current", "step");
+          if (habilitado) {
+            paso.enlace.href = paso.ruta;
+            paso.enlace.removeAttribute("aria-disabled");
+          } else {
+            paso.enlace.removeAttribute("href");
+            paso.enlace.setAttribute("aria-disabled", "true");
+          }
+        });
+
+        const usoCompleto = completados[0];
+        const encuestaConfirmada = completados[1];
+        const encuestaAbierta = localStorage.getItem("encuesta-abierta") === "si";
+
+        descripcionUsoTiempo.textContent = usoCompleto
+          ? "Recuerda registrar tus horas cada día. Elige el día que quieras actualizar."
+          : "Revisa cuántas horas dedicas a tus actividades diarias.";
+
+        bloqueConfirmacion.hidden = !(usoCompleto && (encuestaAbierta || encuestaConfirmada));
+        confirmar.checked = encuestaConfirmada;
+        confirmar.disabled = encuestaConfirmada;
+        resultados.hidden = !(usoCompleto && encuestaConfirmada);
+
+        if (usoCompleto && encuestaConfirmada) {
+          descripcion.textContent = "Consulta tu estilo de organización y tu siguiente paso.";
+        } else if (usoCompleto) {
+          descripcion.textContent = "Descubre tu estilo de organización con el mini test.";
         } else {
-          etapa.removeAttribute("aria-current");
+          descripcion.textContent = "Completa Uso del tiempo para descubrir tu estilo de organización.";
         }
+
+        if (actual === -1) {
+          imagen.src = "./pantonios/pantonio-completado.png";
+          mensaje.textContent = "¡Bien hecho, Pantera! Completaste el recorrido.";
+        } else {
+          imagen.src = "./pantonios/" + pasos[actual].imagen;
+          mensaje.textContent = pasos[actual].mensaje;
+        }
+      }
+
+      entrarEncuesta.addEventListener("click", () => {
+        if (!entrarEncuesta.hasAttribute("href")) return;
+
+        localStorage.setItem("encuesta-abierta", "si");
+        actualizarRecorrido();
       });
 
-      const usoCompleto = completados[0];
-      const encuestaCompleta = completados[1];
-      document.getElementById("acceso-resultados").hidden = !encuestaCompleta;
+      confirmar.addEventListener("change", () => {
+        if (!confirmar.checked) return;
+        if (localStorage.getItem("uso-del-tiempo-completo") !== "si") return;
 
-      confirmarEncuesta.disabled = !usoCompleto || encuestaCompleta;
-      confirmarEncuesta.textContent = encuestaCompleta
-        ? "Encuesta completada"
-        : "Ya respondí la encuesta";
+        localStorage.setItem("encuesta-completa", "si");
+        actualizarRecorrido();
+        resultados.focus();
+      });
 
-      if (encuestaCompleta) {
-        descripcionEncuesta.textContent =
-          "Puedes consultar tu estilo de organización en Mi perfil.";
-      } else if (usoCompleto) {
-        descripcionEncuesta.textContent =
-          "Responde la encuesta para descubrir tu estilo de organización.";
-      } else {
-        descripcionEncuesta.textContent =
-          "Completa Uso del tiempo para continuar con la encuesta.";
-      }
-
-      if (recorridoCompleto) {
-        imagenPantonio.src = "./pantonios/pantonio-completado.png";
-        mensajePantonio.textContent =
-          "¡Bien hecho, Pantera! Completaste el recorrido.";
-      } else {
-        const paso = pasos[pasoActual];
-        imagenPantonio.src = "./pantonios/" + paso.imagen;
-        mensajePantonio.textContent = paso.mensaje;
-      }
-    }
-
-    confirmarEncuesta.addEventListener("click", function () {
-      if (confirmarEncuesta.disabled) return;
-
-      localStorage.setItem("encuesta-completa", "si");
+      window.addEventListener("pageshow", actualizarRecorrido);
+      window.addEventListener("storage", actualizarRecorrido);
       actualizarRecorrido();
-
-      const siguienteAccion = document.querySelector(".accion-siguiente");
-      if (siguienteAccion) {
-        siguienteAccion.focus();
-      }
-    });
-
-    window.addEventListener("pageshow", actualizarRecorrido);
-    window.addEventListener("storage", actualizarRecorrido);
-    actualizarRecorrido();
+    })();
   </script>
+
   <script src="navegacion.js"></script>
 </body>
 

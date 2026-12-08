@@ -5,6 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Calendario | My time, My rules</title>
+
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="estilos.css">
@@ -14,14 +15,16 @@
   <div class="app">
     <header class="top encabezado-con-logo">
       <div class="brand">My time, My rules</div>
-      <img class="logo-up" src="./Logo UP.png" alt="Universidad Panamericana, SMART Center, Campus Aguascalientes">
+      <img class="logo-up" src="./Logo UP.png"
+        alt="Universidad Panamericana, SMART Center, Campus Aguascalientes">
     </header>
 
     <main class="calendario">
       <h1>Calendario</h1>
 
       <section class="card" aria-labelledby="mes-calendario">
-        <h2 id="mes-calendario">Octubre 2026</h2>
+        <h2 id="mes-calendario">Calendario mensual</h2>
+
         <button id="mes-anterior" type="button">Mes anterior</button>
         <button id="mes-siguiente" type="button">Mes siguiente</button>
 
@@ -38,54 +41,9 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td class="otro-mes">28</td>
-              <td class="otro-mes">29</td>
-              <td class="otro-mes">30</td>
-              <td>1</td>
-              <td>2</td>
-              <td>3</td>
-              <td>4</td>
-            </tr>
-            <tr>
-              <td>5</td>
-              <td>6</td>
-              <td>7</td>
-              <td>8</td>
-              <td>9</td>
-              <td>10</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td><a class="dia-elegido" href="#actividades" aria-label="12 de octubre, ver actividades">12</a></td>
-              <td>13</td>
-              <td>14</td>
-              <td>15</td>
-              <td>16</td>
-              <td>17</td>
-              <td>18</td>
-            </tr>
-            <tr>
-              <td>19</td>
-              <td>20</td>
-              <td>21</td>
-              <td>22</td>
-              <td>23</td>
-              <td>24</td>
-              <td>25</td>
-            </tr>
-            <tr>
-              <td>26</td>
-              <td>27</td>
-              <td>28</td>
-              <td>29</td>
-              <td>30</td>
-              <td>31</td>
-              <td class="otro-mes">1</td>
-            </tr>
+            <!-- actividades.js coloca aquí los días del mes seleccionado. -->
           </tbody>
         </table>
-
       </section>
 
       <section class="card" id="actividades" aria-labelledby="titulo-actividades">
@@ -94,18 +52,25 @@
           <time id="fecha-actividades"></time>
         </div>
 
+        <a id="agregar-actividad-del-dia" class="btn" href="agregar.html">
+          <span aria-hidden="true">＋</span> Agregar actividad
+        </a>
+
         <div id="lista-actividades"></div>
       </section>
 
       <section class="card" id="horario-semanal" aria-labelledby="titulo-horario-semanal">
         <h2 id="titulo-horario-semanal">Horario semanal</h2>
+
         <p>
           Organiza tu agenda semanal considerando las estrategias que aprendiste
           en los apartados anteriores.
         </p>
+
         <p id="detalle-semana"></p>
 
-        <div class="semana-desplazable" tabindex="0" role="region" aria-label="Cuadrícula del horario semanal">
+        <div class="semana-desplazable" tabindex="0" role="region"
+          aria-label="Cuadrícula del horario semanal">
           <table class="tabla-horario semana-tabla" aria-labelledby="titulo-horario-semanal">
             <thead>
               <tr>
@@ -120,212 +85,40 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <th scope="row">06:00</th>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-              </tr>
-              <tr>
-                <th scope="row">07:00</th>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-              </tr>
-              <tr>
-                <th scope="row">08:00</th>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-              </tr>
-              <tr>
-                <th scope="row">09:00</th>
-                <td class="semana-bloque">Entrega de bocetos</td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-              </tr>
-              <tr>
-                <th scope="row">10:00</th>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-              </tr>
-              <tr>
-                <th scope="row">11:00</th>
-                <td class="semana-bloque">Examen parcial</td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-              </tr>
-              <tr>
-                <th scope="row">12:00</th>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-              </tr>
-              <tr>
-                <th scope="row">13:00</th>
-                <td class="semana-bloque">Asesoría con docente</td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-              </tr>
-              <tr>
-                <th scope="row">14:00</th>
-                <td class="semana-bloque">Comida</td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-              </tr>
-              <tr>
-                <th scope="row">15:00</th>
-                <td class="semana-bloque">Descanso</td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-              </tr>
-              <tr>
-                <th scope="row">16:00</th>
-                <td class="semana-bloque">Asesoría con psicología</td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-              </tr>
-              <tr>
-                <th scope="row">17:00</th>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-              </tr>
-              <tr>
-                <th scope="row">18:00</th>
-                <td></td>
-                <td></td>
-                <td class="semana-bloque">
-                  Avance de proyecto<br>
-                  <small>18:00–19:30</small>
-                </td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-              </tr>
-              <tr>
-                <th scope="row">19:00</th>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-              </tr>
-              <tr>
-                <th scope="row">20:00</th>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-              </tr>
-              <tr>
-                <th scope="row">21:00</th>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-              </tr>
-              <tr>
-                <th scope="row">22:00</th>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-              </tr>
-              <tr>
-                <th scope="row">23:00</th>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-              </tr>
+              <!-- actividades.js dibuja las horas y las actividades de la semana. -->
             </tbody>
           </table>
         </div>
-        <button class="btn" id="completar-horario" type="button">
-          Completar horario semanal
-        </button>
 
-        <a class="volver-ejercicios" href="index.html">← Volver al inicio</a>
+        <button class="btn" id="completar-horario" type="button">
+          Completar calendario y volver al inicio
+        </button>
       </section>
     </main>
 
-    <nav class="tabs" aria-label="Secciones de Horario Claro">
+    <nav class="tabs" aria-label="Secciones de My time, My rules">
       <div>
         <a class="tab" href="index.html">Inicio</a>
         <a class="tab" href="calendario.html" aria-current="page">Calendario</a>
         <a class="tab" href="agregar.html">Agregar</a>
-        <a class="tab" href="perfil.html">Perfil</a>
+        <a class="tab" href="perfil.html">Mi perfil</a>
       </div>
     </nav>
   </div>
+
   <script src="actividades.js"></script>
+
   <script>
-    document.getElementById("completar-horario").addEventListener("click", function () {
+    const botonCompletarHorario = document.getElementById("completar-horario");
+
+    botonCompletarHorario.addEventListener("click", function () {
+      if (leerActividades().length === 0) {
+        document.getElementById("lista-actividades").textContent =
+          "Agrega tu primera actividad para completar el calendario.";
+        document.getElementById("agregar-actividad-del-dia").focus();
+        return;
+      }
+
       localStorage.setItem("horario-semanal-completo", "si");
       window.location.href = "index.html";
     });

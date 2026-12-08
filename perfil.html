@@ -2,233 +2,219 @@
 <html lang="es">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Perfil | My Time, My rules</title>
-    <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-    <link rel="stylesheet" href="estilos.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Perfil | My Time, My rules</title>
+
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="estilos.css">
+
+  <style>
+    /* Al entrar desde Uso del tiempo, mostrar solo el registro de horas. */
+    .perfil:has(> #uso-del-tiempo:target) > :not(#uso-del-tiempo) {
+      display: none;
+    }
+
+    /* Los dos enlaces de Inicio llevan al formulario y a su resultado. */
+    .perfil:has(:is(#matriz, #prioridades):target) > :not(#prioridades) {
+      display: none;
+    }
+
+    /* prioridades.js llena estas listas al clasificar cada actividad. */
+    #resultado-matriz:not(:has(ul > li)) {
+      display: none;
+    }
+  </style>
 </head>
 
 <body>
-    <div class="app">
-        <header class="top encabezado-con-logo">
-            <div class="brand">My time, My rules</div>
-            <img class="logo-up" src="./Logo UP.png"
-                alt="Universidad Panamericana, SMART Center, Campus Aguascalientes">
-        </header>
-        <main class="perfil">
-            <div class="actividad-cabecera">
-                <h1>Mi perfil</h1>
-            </div>
+  <div class="app">
+    <header class="top encabezado-con-logo">
+      <div class="brand">My time, My rules</div>
+      <img class="logo-up" src="./Logo UP.png"
+        alt="Universidad Panamericana, SMART Center, Campus Aguascalientes">
+    </header>
 
-            <section class="card" aria-labelledby="titulo-estilo">
-                <h2 id="titulo-estilo">Mi estilo de organización</h2>
-                <iframe id="resultado-estilo" title="Resultado de mi estilo de organización"
-                    src="https://script.google.com/a/macros/up.edu.mx/s/AKfycbwihg3v3MYbBChcxGv7X9Lfn8VGrdYGFZjCDwZZwBkk4PvOR2io86xaNciss7oDaQSF/exec"
-                    style="display: block; width: 100%; height: 90px; border: 0;">
-                </iframe>
-            </section>
+    <main class="perfil">
+      <div class="actividad-cabecera">
+        <h1>Mi perfil</h1>
+      </div>
 
-            <section class="perfil-matriz" aria-labelledby="titulo-matriz">
-                <h2 id="titulo-matriz">Matriz de prioridades</h2>
+      <section class="card" aria-labelledby="titulo-estilo">
+        <h2 id="titulo-estilo">Mi estilo de organización</h2>
 
-                <div class="perfil-matriz-cuadricula">
-                    <article class="perfil-cuadrante perfil-hacer">
-                        <h3>1. HACER</h3>
-                        <p class="perfil-criterio">Urgente + Importante</p>
-                        <p><strong>Hazlo inmediatamente.</strong></p>
-                        <ul>
-                            <li>Entregar un reporte hoy.</li>
-                            <li>Resolver un problema con un examen.</li>
-                            <li>Atender una solicitud con fecha límite.</li>
-                        </ul>
-                    </article>
+        <iframe id="resultado-estilo"
+          title="Resultado de mi estilo de organización"
+          src="https://script.google.com/a/macros/up.edu.mx/s/AKfycbwihg3v3MYbBChcxGv7X9Lfn8VGrdYGFZjCDwZZwBkk4PvOR2io86xaNciss7oDaQSF/exec"
+          style="display: block; width: 100%; height: 90px; border: 0;">
+        </iframe>
+      </section>
 
-                    <article class="perfil-cuadrante perfil-decidir">
-                        <h3>2. PROGRAMAR</h3>
-                        <p class="perfil-criterio">Importante + No urgente</p>
-                        <p><strong>Ponle fecha y horario.</strong></p>
-                        <ul>
-                            <li>Avanzar en el Journey del Alumno.</li>
-                            <li>Diseñar una estrategia de bienestar.</li>
-                            <li>Planear proyectos a futuro.</li>
-                        </ul>
-                    </article>
+      <section class="card perfil-tips" aria-labelledby="titulo-tips">
+        <h2 id="titulo-tips">Pequeño tip:</h2>
+        <img class="imagen-tip" src="./pequeno-tip.jpeg" alt="">
+      </section>
 
-                    <article class="perfil-cuadrante perfil-delegar">
-                        <h3>3. DELEGAR</h3>
-                        <p class="perfil-criterio">Urgente + No importante</p>
-                        <p><strong>Busca quién puede hacerlo.</strong></p>
-                        <ul>
-                            <li>Solicitudes operativas sencillas.</li>
-                            <li>Seguimientos que puede hacer alguien más.</li>
-                            <li>Actividades administrativas delegables.</li>
-                        </ul>
-                    </article>
+      <section class="card" id="uso-del-tiempo" aria-labelledby="titulo-uso-del-tiempo">
+        <h2 id="titulo-uso-del-tiempo">Uso del tiempo</h2>
 
-                    <article class="perfil-cuadrante perfil-eliminar">
-                        <h3>4. ELIMINAR</h3>
-                        <p class="perfil-criterio">No urgente + No importante</p>
-                        <p><strong>Reduce o descarta.</strong></p>
-                        <ul>
-                            <li>Reuniones sin objetivo claro.</li>
-                            <li>Revisar constantemente cosas que no requieren atención.</li>
-                            <li>Actividades que no aportan valor.</li>
-                        </ul>
-                    </article>
-                </div>
-            </section>
+        <p class="reflexion-tiempo">
+          ¿Cuál tiempo vas a ajustar para aprovechar las horas que te quedaron libres al día?
+        </p>
 
-            <section class="card perfil-tips" aria-labelledby="titulo-tips">
-                <h2 id="titulo-tips">Pequeño tip:</h2>
-                <img class="imagen-tip" src="./pequeno-tip.jpeg" alt="">
-            </section>
+        <label for="dia-uso-tiempo">Día de la semana</label>
+        <select id="dia-uso-tiempo">
+          <option value="lunes">Lunes</option>
+          <option value="martes">Martes</option>
+          <option value="miercoles">Miércoles</option>
+          <option value="jueves">Jueves</option>
+          <option value="viernes">Viernes</option>
+          <option value="sabado">Sábado</option>
+          <option value="domingo">Domingo</option>
+        </select>
 
-            <section class="card" id="uso-del-tiempo" aria-labelledby="titulo-uso-del-tiempo">
-                <h2 id="titulo-uso-del-tiempo">Uso del tiempo</h2>
-                <p class="reflexion-tiempo">¿Cuál tiempo vas a ajustar para aprovechar las horas que te quedaron libres
-                    al día?</p>
-                <label for="dia-uso-tiempo">Día de la semana</label>
-                <select id="dia-uso-tiempo">
-                    <option value="lunes">Lunes</option>
-                    <option value="martes">Martes</option>
-                    <option value="miercoles">Miércoles</option>
-                    <option value="jueves">Jueves</option>
-                    <option value="viernes">Viernes</option>
-                    <option value="sabado">Sábado</option>
-                    <option value="domingo">Domingo</option>
-                </select>
+        <table class="tabla-horario">
+          <thead>
+            <tr>
+              <th scope="col">Categoría</th>
+              <th scope="col">Horas</th>
+            </tr>
+          </thead>
 
-                <table class="tabla-horario">
-                    <thead>
-                        <tr>
-                            <th scope="col">Categoría</th>
-                            <th scope="col">Horas</th>
-                        </tr>
-                    </thead>
+          <tbody>
+            <tr><th scope="row">Sueño</th><td></td></tr>
+            <tr><th scope="row">Comidas</th><td></td></tr>
+            <tr><th scope="row">Clases</th><td></td></tr>
+            <tr><th scope="row">Estudio</th><td></td></tr>
+            <tr><th scope="row">Talleres</th><td></td></tr>
+            <tr><th scope="row">Tareas</th><td></td></tr>
+            <tr><th scope="row">Actividades religiosas</th><td></td></tr>
+            <tr><th scope="row">Actividades sociales</th><td></td></tr>
+            <tr><th scope="row">Actividades deportivas</th><td></td></tr>
+            <tr><th scope="row">Varios</th><td></td></tr>
+          </tbody>
 
-                    <tbody>
-                        <tr>
-                            <th scope="row">Sueño</th>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Comidas</th>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Clases</th>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Estudio</th>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Talleres</th>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Tareas</th>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Actividades religiosas</th>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Actividades sociales</th>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Actividades deportivas</th>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Varios</th>
-                            <td></td>
-                        </tr>
-                    </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Horas registradas</th>
+              <td>0 h</td>
+            </tr>
+            <tr>
+              <th scope="row">Horas sin registrar</th>
+              <td>24 h</td>
+            </tr>
+          </tfoot>
+        </table>
 
-                    <tfoot>
-                        <tr>
-                            <th scope="row">Horas registradas</th>
-                            <td>0 h</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Horas sin registrar</th>
-                            <td>24 h</td>
-                        </tr>
-                    </tfoot>
-                </table>
-                <a class="volver-ejercicios" href="index.html">← Volver al inicio</a>
+        <a class="volver-ejercicios" href="index.html">← Volver al inicio</a>
+      </section>
 
-            </section>
+      <section class="card" id="prioridades" aria-labelledby="titulo-prioridades">
+        <div id="matriz">
+          <h2 id="titulo-prioridades">Prioridades y revisión semanal</h2>
+        </div>
 
-            <section class="card" id="prioridades" aria-labelledby="titulo-prioridades">
-                <h2 id="titulo-prioridades">Prioridades y revisión semanal</h2>
-                <p>
-                    Ordena tus actividades según su importancia y urgencia para identificar
-                    cuáles requieren atención inmediata, cuáles debes programar durante la
-                    semana y a cuáles necesitas dedicar más tiempo.
-                </p>
+        <p>
+          Ordena tus actividades según su importancia y urgencia para identificar
+          cuáles requieren atención inmediata, cuáles debes programar durante la
+          semana y a cuáles necesitas dedicar más tiempo.
+        </p>
 
-                <form id="form-prioridades" class="actividad-formulario">
-                    <label for="nombre-prioridad">Actividad</label>
-                    <input id="nombre-prioridad" name="actividad" type="text" required>
+        <form id="form-prioridades" class="actividad-formulario">
+          <label for="nombre-prioridad">Actividad</label>
+          <input id="nombre-prioridad" name="actividad" type="text" required>
 
-                    <label for="cantidad-nueva-prioridad">Tiempo previsto al día</label>
-                    <input id="cantidad-nueva-prioridad" name="cantidad" type="number" min="1" max="1440" step="1"
-                        placeholder="Ej. 90" required>
+          <label for="cantidad-nueva-prioridad">Tiempo previsto al día</label>
+          <input id="cantidad-nueva-prioridad" name="cantidad" type="number"
+            min="1" max="1440" step="1" placeholder="Ej. 90" required>
 
-                    <label for="unidad-nueva-prioridad">Unidad de tiempo</label>
-                    <select id="unidad-nueva-prioridad" name="unidad">
-                        <option value="minutos">Minutos</option>
-                        <option value="horas">Horas</option>
-                    </select>
+          <label for="unidad-nueva-prioridad">Unidad de tiempo</label>
+          <select id="unidad-nueva-prioridad" name="unidad">
+            <option value="minutos">Minutos</option>
+            <option value="horas">Horas</option>
+          </select>
 
-                    <button class="actividad-guardar" type="submit">Agregar prioridad</button>
-                </form>
+          <button class="actividad-guardar" type="submit">
+            Agregar prioridad
+          </button>
+        </form>
 
-                <p id="prioridades-vacias">Aún no has agregado prioridades.</p>
-                <ol id="lista-prioridades"></ol>
+        <p id="prioridades-vacias">Aún no has agregado prioridades.</p>
+        <ol id="lista-prioridades"></ol>
 
-                <button class="actividad-guardar" id="completar-prioridades" type="button">
-                    Completar prioridades
-                </button>
+        <section id="resultado-matriz" class="perfil-matriz" aria-labelledby="titulo-matriz">
+          <h2 id="titulo-matriz">Matriz de prioridades</h2>
 
-                <p id="aviso-prioridades" role="status"></p>
+          <div class="perfil-matriz-cuadricula">
+            <article class="perfil-cuadrante perfil-hacer">
+              <h3>1. HACER</h3>
+              <p class="perfil-criterio">Urgente + Importante</p>
+              <p><strong>Hazlo inmediatamente.</strong></p>
+              <ul></ul>
+            </article>
 
-                <a class="volver-ejercicios" href="index.html">← Volver al inicio</a>
-            </section>
-        </main>
+            <article class="perfil-cuadrante perfil-decidir">
+              <h3>2. PROGRAMAR</h3>
+              <p class="perfil-criterio">Importante + No urgente</p>
+              <p><strong>Ponle fecha y horario.</strong></p>
+              <ul></ul>
+            </article>
 
-        <nav class="tabs" aria-label="Secciones de Horario Claro">
-            <div>
-                <a class="tab" href="index.html">Inicio</a>
-                <a class="tab" href="calendario.html">Calendario</a>
-                <a class="tab" href="agregar.html">Agregar</a>
-                <a class="tab" href="perfil.html" aria-current="page">Perfil</a>
-            </div>
-        </nav>
-    </div>
-    <script src="uso-del-tiempo.js"></script>
-    <script src="prioridades.js"></script>
-    <script>
-        document.getElementById("completar-prioridades").addEventListener("click", function () {
-            const lista = document.getElementById("lista-prioridades");
-            const aviso = document.getElementById("aviso-prioridades");
+            <article class="perfil-cuadrante perfil-delegar">
+              <h3>3. DELEGAR</h3>
+              <p class="perfil-criterio">Urgente + No importante</p>
+              <p><strong>Busca quién puede hacerlo.</strong></p>
+              <ul></ul>
+            </article>
 
-            if (lista.querySelector("li") === null) {
-                aviso.textContent = "Agrega al menos una prioridad para continuar.";
-                return;
-            }
+            <article class="perfil-cuadrante perfil-eliminar">
+              <h3>4. ELIMINAR</h3>
+              <p class="perfil-criterio">No urgente + No importante</p>
+              <p><strong>Reduce o descarta.</strong></p>
+              <ul></ul>
+            </article>
+          </div>
+        </section>
 
-            localStorage.setItem("prioridades-completo", "si");
-            window.location.href = "index.html";
-        });
-    </script>
+        <button class="actividad-guardar" id="completar-prioridades" type="button">
+          Completar matriz y volver al inicio
+        </button>
+
+        <p id="aviso-prioridades" role="status"></p>
+        <a class="volver-ejercicios" href="index.html">← Volver al inicio</a>
+      </section>
+    </main>
+
+    <nav class="tabs" aria-label="Secciones de My time, My rules">
+      <div>
+        <a class="tab" href="index.html">Inicio</a>
+        <a class="tab" href="calendario.html">Calendario</a>
+        <a class="tab" href="agregar.html">Agregar</a>
+        <a class="tab" href="perfil.html" aria-current="page">Mi perfil</a>
+      </div>
+    </nav>
+  </div>
+
+  <script src="uso-del-tiempo.js"></script>
+  <script src="prioridades.js"></script>
+
+  <script>
+    const botonCompletarMatriz = document.getElementById("completar-prioridades");
+
+    botonCompletarMatriz.addEventListener("click", function () {
+      const lista = document.getElementById("lista-prioridades");
+      const aviso = document.getElementById("aviso-prioridades");
+
+      if (lista.querySelector("li") === null) {
+        aviso.textContent = "Agrega al menos una prioridad para continuar.";
+        return;
+      }
+
+      localStorage.setItem("prioridades-completo", "si");
+      window.location.href = "index.html";
+    });
+  </script>
 </body>
 
 </html>

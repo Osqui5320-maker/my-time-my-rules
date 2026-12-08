@@ -5,6 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Agregar | My time, My rules</title>
+
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="estilos.css">
@@ -14,59 +15,86 @@
   <div class="app">
     <header class="top encabezado-con-logo">
       <div class="brand">My time, My rules</div>
-      <img class="logo-up" src="./Logo UP.png" alt="Universidad Panamericana, SMART Center, Campus Aguascalientes">
+      <img class="logo-up" src="./Logo UP.png"
+        alt="Universidad Panamericana, SMART Center, Campus Aguascalientes">
     </header>
+
     <main class="nueva-actividad">
       <div class="actividad-cabecera">
         <h1>Nueva actividad</h1>
       </div>
 
       <form id="form-actividad" class="actividad-formulario">
-
         <label for="titulo">Título</label>
-        <input id="titulo" name="titulo" type="text" required>
+        <input id="titulo" name="titulo" type="text"
+          placeholder="Ej. Entrenamiento de fútbol" required>
 
-        <label for="materia">Materia</label>
-        <input id="materia" name="materia" type="text" required>
-        </select>
+        <label for="materia">
+          Materia o categoría <small>(opcional)</small>
+        </label>
+        <input id="materia" name="materia" type="text"
+          placeholder="Ej. Matemáticas o deporte">
 
         <fieldset class="actividad-tipos">
           <legend>Tipo de actividad</legend>
+
           <div class="actividad-opciones">
             <label>
               <input type="radio" name="tipo" value="trabajo">
               <span>Trabajo</span>
             </label>
+
             <label>
               <input type="radio" name="tipo" value="proyecto">
               <span>Proyecto</span>
             </label>
+
             <label>
               <input type="radio" name="tipo" value="tarea">
               <span>Tarea</span>
             </label>
+
             <label>
               <input type="radio" name="tipo" value="examen">
               <span>Examen</span>
             </label>
+
             <label>
               <input type="radio" name="tipo" value="asesoria">
               <span>Asesoría docente</span>
             </label>
+
             <label>
               <input type="radio" name="tipo" value="psicologia">
               <span>Psicología</span>
             </label>
+
+            <label>
+              <input type="radio" name="tipo" value="entrenamiento">
+              <span>Entrenamiento</span>
+            </label>
+
+            <label>
+              <input type="radio" name="tipo" value="descanso">
+              <span>Sueño o descanso</span>
+            </label>
+
+            <label>
+              <input type="radio" name="tipo" value="personal">
+              <span>Otra actividad personal</span>
+            </label>
           </div>
         </fieldset>
 
-        <label for="fecha">Fecha programada de entrega</label>
+        <label for="fecha">Fecha de actividad o entrega</label>
         <input id="fecha" name="fecha" type="date" required>
 
-        <label for="hora">Hora de entrega</label>
+        <label for="hora">Hora de actividad o entrega</label>
         <input id="hora" name="hora" type="time" required>
 
-        <label for="recordatorio">Recordatorio </label>
+        <label for="recordatorio">
+          Recordatorio <small>(opcional)</small>
+        </label>
         <input id="recordatorio" name="recordatorio" type="datetime-local">
 
         <label for="notas">Notas <small>(opcional)</small></label>
@@ -75,22 +103,23 @@
         <button class="actividad-guardar" type="submit">
           <span aria-hidden="true">＋</span> Guardar actividad
         </button>
+
         <p id="mensaje-actividad" role="status"></p>
       </form>
     </main>
 
-    <nav class="tabs" aria-label="Secciones de Horario Claro">
+    <nav class="tabs" aria-label="Secciones de My time, My rules">
       <div>
         <a class="tab" href="index.html">Inicio</a>
         <a class="tab" href="calendario.html">Calendario</a>
         <a class="tab" href="agregar.html" aria-current="page">Agregar</a>
-        <a class="tab" href="perfil.html">Perfil</a>
+        <a class="tab" href="perfil.html">Mi perfil</a>
       </div>
     </nav>
   </div>
+
   <script src="https://accounts.google.com/gsi/client" async></script>
   <script src="actividades.js"></script>
-
 </body>
 
 </html>

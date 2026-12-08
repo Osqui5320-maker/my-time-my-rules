@@ -43,6 +43,7 @@ function pedirPermisoParaRecordatorio() {
         const cliente = oauth.initTokenClient({
             client_id: GOOGLE_CLIENT_ID,
             scope: permisos.join(" "),
+
             callback: respuesta => {
                 if (respuesta.access_token && oauth.hasGrantedAllScopes(respuesta, ...permisos)) {
                     resolve(respuesta.access_token);
@@ -50,6 +51,7 @@ function pedirPermisoParaRecordatorio() {
                     reject(new Error("Hace falta autorizar el calendario para programar el aviso."));
                 }
             },
+
             error_callback: () => {
                 reject(new Error("No se completó la autorización. Puedes volver a intentarlo."));
             }
@@ -101,11 +103,13 @@ async function obtenerCalendarioDeRecordatorios(token, idGuardado) {
         }
 
         const pagina = await respuesta.json();
-        const calendario = pagina.items?.find(item =>
-            idGuardado ? item.id === idGuardado :
-                item.summary === "My time, My rules · Recordatorios" &&
-                item.description === "Recordatorios de las actividades del alumno."
-        );
+
+        const calendario = pagina.items?.find(item => {
+            if (idGuardado) return item.id === idGuardado;
+
+            return item.summary === "My time, My rules · Recordatorios" &&
+                item.description === "Recordatorios de las actividades del alumno.";
+        });
 
         if (calendario) return calendario.id;
         if (!pagina.nextPageToken) break;
@@ -114,7 +118,9 @@ async function obtenerCalendarioDeRecordatorios(token, idGuardado) {
     }
 
     if (idGuardado) {
-        throw new Error("Selecciona la cuenta propietaria del calendario de esta actividad y verifica que el calendario siga disponible.");
+        throw new Error(
+            "Selecciona la cuenta propietaria del calendario de esta actividad y verifica que el calendario siga disponible."
+        );
     }
 
     return crearCalendarioDeRecordatorios(token);
@@ -130,8 +136,11 @@ function actualizarActividadLocal(actividad) {
     const guardadas = leerActividades();
     const anterior = guardadas.find(item => item.id === actividad.id);
 
-    if (anterior) Object.assign(anterior, actividad);
-    else guardadas.push(actividad);
+    if (anterior) {
+        Object.assign(anterior, actividad);
+    } else {
+        guardadas.push(actividad);
+    }
 
     guardarActividades(guardadas);
 }
@@ -139,6 +148,7 @@ function actualizarActividadLocal(actividad) {
 async function sincronizarAviso(actividad, token) {
     const base = "https://www.googleapis.com/calendar/v3/calendars/" +
         encodeURIComponent(actividad.calendarioRecordatoriosId) + "/events";
+
     const url = base + "/" + encodeURIComponent(actividad.eventoRecordatorioId);
 
     const headers = {
@@ -150,7 +160,9 @@ async function sincronizarAviso(actividad, token) {
         const respuesta = await fetch(url, { method: "DELETE", headers });
 
         if (!respuesta.ok && ![404, 410].includes(respuesta.status)) {
-            throw new Error("Google no confirmó la cancelación del aviso (" + respuesta.status + ").");
+            throw new Error(
+                "Google no confirmó la cancelación del aviso (" + respuesta.status + ")."
+            );
         }
 
         actividad.eventoRecordatorioId = "";
@@ -173,7 +185,7 @@ async function sincronizarAviso(actividad, token) {
         }
     };
 
-    // Conservamos el identificador para actualizar el evento al editar o reintentar.
+    // Reutilizar el identificador al editar o reintentar el recordatorio.
     let respuesta = await fetch(base, {
         method: "POST",
         headers,
@@ -196,7 +208,8 @@ async function sincronizarAviso(actividad, token) {
 function iniciarFormulario(formulario) {
     const campos = formulario.elements;
     const mensaje = document.getElementById("mensaje-actividad");
-    const idEditar = new URLSearchParams(location.search).get("editar");
+    const parametros = new URLSearchParams(location.search);
+    const idEditar = parametros.get("editar");
     const botonGuardar = formulario.querySelector('button[type="submit"]');
 
     if (idEditar !== null) {
@@ -214,6 +227,13 @@ function iniciarFormulario(formulario) {
 
         document.querySelector(".actividad-cabecera h1").textContent = "Editar actividad";
         botonGuardar.textContent = "Guardar cambios";
+    } else {
+        // Una actividad nueva empieza en el día seleccionado en el calendario.
+        const fechaElegida = parametros.get("fecha");
+
+        if (fechaElegida && /^\d{4}-\d{2}-\d{2}$/.test(fechaElegida)) {
+            campos.fecha.value = fechaElegida;
+        }
     }
 
     const idActividad = idEditar ?? crypto.randomUUID();
@@ -247,7 +267,8 @@ function iniciarFormulario(formulario) {
 
             if (!Number.isFinite(entrega) || !Number.isFinite(aviso) ||
                 aviso <= Date.now() || aviso >= entrega || entrega - aviso > 40320 * 60000) {
-                mensaje.textContent = "Indica fecha y hora de entrega. El aviso debe ser futuro, anterior a la entrega y como máximo cuatro semanas antes.";
+                mensaje.textContent =
+                    "El aviso debe ser futuro, anterior a la actividad y como máximo cuatro semanas antes.";
                 campos.recordatorio.focus();
                 return;
             }
@@ -316,15 +337,22 @@ function iniciarCalendario() {
     const lista = document.getElementById("lista-actividades");
     const fechaActividades = document.getElementById("fecha-actividades");
     const detalleSemana = document.getElementById("detalle-semana");
+    const enlaceAgregar = document.getElementById("agregar-actividad-del-dia");
 
     const formatoMes = new Intl.DateTimeFormat("es-MX", {
-        month: "long", year: "numeric"
+        month: "long",
+        year: "numeric"
     });
+
     const formatoDia = new Intl.DateTimeFormat("es-MX", {
-        weekday: "long", day: "numeric", month: "long"
+        weekday: "long",
+        day: "numeric",
+        month: "long"
     });
+
     const formatoCorto = new Intl.DateTimeFormat("es-MX", {
-        day: "numeric", month: "short"
+        day: "numeric",
+        month: "short"
     });
 
     const tipos = {
@@ -333,7 +361,10 @@ function iniciarCalendario() {
         tarea: "Tarea",
         examen: "Examen",
         asesoria: "Asesoría docente",
-        psicologia: "Psicología"
+        psicologia: "Psicología",
+        entrenamiento: "Entrenamiento",
+        descanso: "Sueño o descanso",
+        personal: "Otra actividad personal"
     };
 
     let diaElegido = new Date();
@@ -343,7 +374,10 @@ function iniciarCalendario() {
 
     if (fechaURL && /^\d{4}-\d{2}-\d{2}$/.test(fechaURL)) {
         const fecha = new Date(fechaURL + "T12:00:00");
-        if (fechaISO(fecha) === fechaURL) diaElegido = fecha;
+
+        if (fechaISO(fecha) === fechaURL) {
+            diaElegido = fecha;
+        }
     }
 
     const cargarGoogle = conectarCalendarioGoogle(
@@ -357,6 +391,7 @@ function iniciarCalendario() {
     function mostrarTodo() {
         const actividades = leerActividades().concat(externas);
         actividades.sort((a, b) => (a.hora || "").localeCompare(b.hora || ""));
+
         mostrarMes(actividades);
         mostrarActividades(actividades);
         mostrarSemana(actividades);
@@ -364,9 +399,11 @@ function iniciarCalendario() {
 
     function seleccionarDia(fecha) {
         diaElegido = fecha;
+
         const url = new URL(location.href);
         url.searchParams.set("fecha", fechaISO(fecha));
         history.replaceState(null, "", url);
+
         cargarGoogle();
         mostrarTodo();
     }
@@ -410,7 +447,10 @@ function iniciarCalendario() {
                     punto.textContent = " •";
                     punto.setAttribute("aria-hidden", "true");
                     enlace.append(punto);
-                    etiqueta += cantidad === 1 ? ", 1 actividad" : `, ${cantidad} actividades`;
+
+                    etiqueta += cantidad === 1
+                        ? ", 1 actividad"
+                        : `, ${cantidad} actividades`;
                 }
 
                 enlace.setAttribute("aria-label", etiqueta);
@@ -437,6 +477,10 @@ function iniciarCalendario() {
         const fecha = fechaISO(diaElegido);
         const delDia = actividades.filter(item => item.fecha === fecha);
 
+        if (enlaceAgregar) {
+            enlaceAgregar.href = "agregar.html?fecha=" + fecha;
+        }
+
         fechaActividades.dateTime = fecha;
         fechaActividades.textContent = formatoDia.format(diaElegido);
         lista.replaceChildren();
@@ -451,6 +495,7 @@ function iniciarCalendario() {
             tarjeta.className = "card calendario-actividad";
 
             const detalle = document.createElement("div");
+
             const titulo = document.createElement("h3");
             titulo.textContent = actividad.titulo;
 
@@ -485,13 +530,17 @@ function iniciarCalendario() {
             casilla.checked = actividad.google
                 ? localStorage.getItem(claveMarca) === "1"
                 : actividad.realizada === true;
+
             casilla.setAttribute("aria-label", "Realizada: " + actividad.titulo);
 
             casilla.addEventListener("change", () => {
                 try {
                     if (actividad.google) {
-                        if (casilla.checked) localStorage.setItem(claveMarca, "1");
-                        else localStorage.removeItem(claveMarca);
+                        if (casilla.checked) {
+                            localStorage.setItem(claveMarca, "1");
+                        } else {
+                            localStorage.removeItem(claveMarca);
+                        }
                     } else {
                         const guardadas = leerActividades();
                         const registro = guardadas.find(item => item.id === actividad.id);
@@ -546,6 +595,7 @@ function iniciarCalendario() {
                                 await obtenerCalendarioDeRecordatorios(
                                     token, registro.calendarioRecordatoriosId
                                 );
+
                                 await sincronizarAviso({ ...registro, recordatorio: "" }, token);
                             }
 
@@ -570,6 +620,21 @@ function iniciarCalendario() {
     }
 
     function mostrarSemana(actividades) {
+        if (cuerpoSemana.rows.length === 0) {
+            for (let hora = 0; hora <= 23; hora++) {
+                const fila = cuerpoSemana.insertRow();
+
+                const etiquetaHora = document.createElement("th");
+                etiquetaHora.scope = "row";
+                etiquetaHora.textContent = String(hora).padStart(2, "0") + ":00";
+                fila.append(etiquetaHora);
+
+                for (let dia = 0; dia < 7; dia++) {
+                    fila.insertCell();
+                }
+            }
+        }
+
         const lunes = new Date(diaElegido);
         lunes.setDate(lunes.getDate() - (lunes.getDay() + 6) % 7);
 
@@ -581,18 +646,18 @@ function iniciarCalendario() {
             const dia = new Date(lunes);
             dia.setDate(lunes.getDate() + i);
             fechas.push(fechaISO(dia));
-            encabezados[i + 1].textContent = nombres[i] + " " + formatoCorto.format(dia);
+
+            encabezados[i + 1].textContent =
+                nombres[i] + " " + formatoCorto.format(dia);
         }
 
-        detalleSemana.textContent = "";
-
-        const fuera = actividades.filter(item =>
-            fechas.includes(item.fecha) && (!item.hora || item.hora < "06:00")
+        const sinHora = actividades.filter(item =>
+            fechas.includes(item.fecha) && !item.hora
         ).length;
 
-        if (fuera) {
-            detalleSemana.textContent = `Actividades fuera de la cuadrícula: ${fuera}. Puedes verlas al seleccionar su día.`;
-        }
+        detalleSemana.textContent = sinHora
+            ? `Actividades sin hora: ${sinHora}. Puedes verlas al seleccionar su día.`
+            : "";
 
         for (const fila of cuerpoSemana.rows) {
             const horaFila = fila.cells[0].textContent.trim().slice(0, 2);
@@ -603,10 +668,13 @@ function iniciarCalendario() {
                 celda.classList.remove("semana-bloque");
 
                 for (const actividad of actividades) {
-                    if (actividad.fecha !== fecha || actividad.hora?.slice(0, 2) !== horaFila) continue;
+                    if (actividad.fecha !== fecha || actividad.hora?.slice(0, 2) !== horaFila) {
+                        continue;
+                    }
 
                     const bloque = document.createElement("div");
                     bloque.textContent = actividad.hora + " · " + actividad.titulo;
+
                     celda.append(bloque);
                     celda.classList.add("semana-bloque");
                 }
@@ -615,17 +683,21 @@ function iniciarCalendario() {
     }
 
     function cambiarMes(cambio) {
-        seleccionarDia(new Date(diaElegido.getFullYear(), diaElegido.getMonth() + cambio, 1));
+        seleccionarDia(
+            new Date(diaElegido.getFullYear(), diaElegido.getMonth() + cambio, 1)
+        );
     }
 
     document.getElementById("mes-anterior").onclick = () => cambiarMes(-1);
     document.getElementById("mes-siguiente").onclick = () => cambiarMes(1);
+
     mostrarTodo();
 }
 
 function conectarCalendarioGoogle(obtenerFecha, publicar) {
     const panel = document.createElement("div");
     panel.className = "conexion-calendario";
+
     panel.innerHTML = `
         <button type="button" class="btn" data-conectar>Conectar Google Calendar</button>
         <select aria-label="Calendario de Blackboard" hidden></select>
@@ -650,11 +722,13 @@ function conectarCalendarioGoogle(obtenerFecha, publicar) {
         revision++;
         token = "";
         intervalo = "";
+
         elegir.replaceChildren();
         elegir.hidden = true;
         actualizar.hidden = true;
         salir.hidden = true;
         conectar.hidden = false;
+
         publicar([]);
     }
 
@@ -671,7 +745,10 @@ function conectarCalendarioGoogle(obtenerFecha, publicar) {
             });
 
             if (!respuesta.ok) {
-                const error = new Error(`Google Calendar respondió con el código ${respuesta.status}.`);
+                const error = new Error(
+                    `Google Calendar respondió con el código ${respuesta.status}.`
+                );
+
                 error.status = respuesta.status;
                 throw error;
             }
@@ -707,6 +784,7 @@ function conectarCalendarioGoogle(obtenerFecha, publicar) {
 
         const turno = ++revision;
         intervalo = clave;
+
         publicar([]);
         aviso.textContent = "Consultando entregas…";
 
@@ -732,6 +810,7 @@ function conectarCalendarioGoogle(obtenerFecha, publicar) {
                 if (!evento.start || evento.status === "cancelled") continue;
 
                 const todoElDia = Boolean(evento.start.date);
+
                 const inicio = new Date(todoElDia
                     ? evento.start.date + "T00:00:00"
                     : evento.start.dateTime);
@@ -752,7 +831,9 @@ function conectarCalendarioGoogle(obtenerFecha, publicar) {
                         titulo: evento.summary || "Evento",
                         materia: nombre,
                         fecha: fechaISO(dia),
-                        hora: empiezaHoy && !todoElDia ? inicio.toTimeString().slice(0, 5) : ""
+                        hora: empiezaHoy && !todoElDia
+                            ? inicio.toTimeString().slice(0, 5)
+                            : ""
                     });
 
                     dia.setDate(dia.getDate() + 1);
@@ -763,6 +844,7 @@ function conectarCalendarioGoogle(obtenerFecha, publicar) {
             aviso.textContent = "Calendario actualizado.";
         } catch (error) {
             if (turno !== revision) return;
+
             intervalo = "";
             mostrarError(error);
         }
@@ -790,6 +872,7 @@ function conectarCalendarioGoogle(obtenerFecha, publicar) {
         conectar.onclick = () => {
             aviso.textContent = "Coloca tu ID de cliente de Google en la primera línea de actividades.js.";
         };
+
         return cargar;
     }
 
@@ -846,6 +929,7 @@ function conectarCalendarioGoogle(obtenerFecha, publicar) {
                     aviso.textContent = "Elige el calendario donde aparecen tus entregas.";
                 } catch (error) {
                     if (turno !== revision) return;
+
                     cerrar();
                     mostrarError(error);
                 }
@@ -874,4 +958,6 @@ if (formulario) {
     iniciarFormulario(formulario);
 }
 
-if (document.getElementById("mes-calendario")) iniciarCalendario();
+if (document.getElementById("mes-calendario")) {
+    iniciarCalendario();
+}

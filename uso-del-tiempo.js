@@ -1,119 +1,130 @@
-const selectorDia = document.getElementById("dia-uso-tiempo");
-const celdasHoras = document.querySelectorAll("#uso-del-tiempo tbody td");
-const celdasResumen = document.querySelectorAll("#uso-del-tiempo tfoot td");
-const etiquetaSaldo = document.querySelector("#uso-del-tiempo tfoot tr:last-child th");
-const formatoHoras = new Intl.NumberFormat("es-MX", {
-    maximumFractionDigits: 2
-});
+const seccionUsoTiempo = document.getElementById("uso-del-tiempo");
 
-const camposHoras = [];
-const claveRegistro = "horario-claro-uso-del-tiempo";
-const registro = JSON.parse(localStorage.getItem(claveRegistro) || "{}");
+if (seccionUsoTiempo) {
+    const selectorDia = seccionUsoTiempo.querySelector("#dia-uso-tiempo");
+    const celdasHoras = seccionUsoTiempo.querySelectorAll("tbody td");
+    const celdasResumen = seccionUsoTiempo.querySelectorAll("tfoot td");
+    const etiquetaSaldo = seccionUsoTiempo.querySelector("tfoot tr:last-child th");
+    const enlaceFinUsoTiempo = seccionUsoTiempo.querySelector(".volver-ejercicios");
 
-for (const celda of celdasHoras) {
-    const campo = document.createElement("input");
-    campo.type = "number";
-    campo.min = "0";
-    campo.max = "24";
-    campo.step = "any";
-    campo.inputMode = "decimal";
-    campo.style.width = "5rem";
-    campo.setAttribute("aria-label", "Horas de " + celda.previousElementSibling.textContent);
+    const claveRegistro = "horario-claro-uso-del-tiempo";
+    const claveCompletado = "uso-del-tiempo-completo";
+    const camposHoras = [];
 
-    celda.replaceChildren(campo);
-    camposHoras.push(campo);
+    const formatoHoras = new Intl.NumberFormat("es-MX", {
+        maximumFractionDigits: 2
+    });
 
-    campo.addEventListener("input", function () {
+    function leerRegistro() {
+        return JSON.parse(localStorage.getItem(claveRegistro) || "{}");
+    }
+
+    function guardarDia() {
+        const registro = leerRegistro();
+
+        registro[selectorDia.value] = camposHoras.map(function (campo) {
+            return campo.value;
+        });
+
+        localStorage.setItem(claveRegistro, JSON.stringify(registro));
+    }
+
+    function cargarDia() {
+        const registro = leerRegistro();
+        const horasDelDia = registro[selectorDia.value] || [];
+
+        camposHoras.forEach(function (campo, indice) {
+            campo.value = horasDelDia[indice] ?? "";
+        });
+
         actualizarResumen();
+    }
 
-        if (camposHoras.every(function (campo) {
-            return campo.validity.valid;
-        })) {
-            guardarDia();
+    function calcularTotal() {
+        let total = 0;
+
+        for (const campo of camposHoras) {
+            if (!campo.validity.valid) return null;
+
+            if (campo.value !== "") {
+                total += campo.valueAsNumber;
+            }
         }
-    });
 
-    campo.addEventListener("change", function () {
-        campo.reportValidity();
-    });
-}
+        return total;
+    }
 
-function cargarDia() {
-    const horasDelDia = registro[selectorDia.value] || [];
+    function puedeCompletarDia(total) {
+        if (total === null || total <= 0) return false;
 
-    camposHoras.forEach(function (campo, indice) {
-        campo.value = horasDelDia[indice] ?? "";
-    });
+        // Evita que la suma de decimales, por ejemplo 23.1 + 0.9,
+        // supere las 24 horas únicamente por precisión numérica.
+        return total <= 24 + 1e-12;
+    }
 
-    actualizarResumen();
-}
+    function actualizarResumen() {
+        const total = calcularTotal();
 
-function guardarDia() {
-    registro[selectorDia.value] = camposHoras.map(function (campo) {
-        return campo.value;
-    });
+        enlaceFinUsoTiempo.textContent = puedeCompletarDia(total)
+            ? "Completar y volver al inicio"
+            : "← Volver al inicio";
 
-    localStorage.setItem(claveRegistro, JSON.stringify(registro));
-}
-
-function actualizarResumen() {
-    let total = 0;
-
-    for (const campo of camposHoras) {
-        if (!campo.validity.valid) {
+        if (total === null) {
             celdasResumen[0].textContent = "—";
             celdasResumen[1].textContent = "—";
             etiquetaSaldo.textContent = "Horas sin registrar";
             return;
         }
 
-        total += Number(campo.value);
+        const excedeElDia = total > 24 + 1e-12;
+        const saldo = Math.abs(24 - total);
+
+        celdasResumen[0].textContent = formatoHoras.format(total) + " h";
+        celdasResumen[1].textContent = formatoHoras.format(saldo) + " h";
+        etiquetaSaldo.textContent = excedeElDia
+            ? "Horas por encima de 24"
+            : "Horas sin registrar";
     }
 
-    total = Math.round(total * 100) / 100;
-    const diferencia = 24 - total;
+    for (const celda of celdasHoras) {
+        const campo = document.createElement("input");
+        const categoria = celda.previousElementSibling.textContent.trim();
 
-    celdasResumen[0].textContent = formatoHoras.format(total) + " h";
-    etiquetaSaldo.textContent = diferencia < 0
-        ? "Horas por encima de 24"
-        : "Horas sin registrar";
-    celdasResumen[1].textContent = formatoHoras.format(Math.abs(diferencia)) + " h";
-}
+        campo.type = "number";
+        campo.min = "0";
+        campo.max = "24";
+        campo.step = "any";
+        campo.inputMode = "decimal";
+        campo.style.width = "5rem";
+        campo.setAttribute("aria-label", "Horas de " + categoria);
 
-selectorDia.addEventListener("change", cargarDia);
-cargarDia();
+        celda.replaceChildren(campo);
+        camposHoras.push(campo);
 
-const seccionUsoTiempo = document.getElementById("uso-del-tiempo");
-const enlaceFinUsoTiempo = seccionUsoTiempo?.querySelector(".volver-ejercicios");
+        campo.addEventListener("input", function () {
+            actualizarResumen();
 
-if (enlaceFinUsoTiempo) {
-    function puedeCompletarUsoTiempo() {
-        const campos = seccionUsoTiempo.querySelectorAll('tbody input[type="number"]');
-        let totalHoras = 0;
+            if (camposHoras.every(function (entrada) {
+                return entrada.validity.valid;
+            })) {
+                guardarDia();
+            }
+        });
 
-        for (const campo of campos) {
-            if (!campo.validity.valid) return false;
-            if (campo.value !== "") totalHoras += campo.valueAsNumber;
-        }
-
-        return totalHoras > 0 && totalHoras <= 24;
+        campo.addEventListener("change", function () {
+            campo.reportValidity();
+        });
     }
 
-    function actualizarEnlaceUsoTiempo() {
-        enlaceFinUsoTiempo.textContent = puedeCompletarUsoTiempo()
-            ? "Completar y volver al inicio"
-            : "← Volver al inicio";
-    }
-
-    seccionUsoTiempo.addEventListener("input", actualizarEnlaceUsoTiempo);
-    seccionUsoTiempo.addEventListener("change", actualizarEnlaceUsoTiempo);
-    window.addEventListener("pageshow", actualizarEnlaceUsoTiempo);
+    selectorDia.addEventListener("change", cargarDia);
 
     enlaceFinUsoTiempo.addEventListener("click", function () {
-        if (puedeCompletarUsoTiempo()) {
-            localStorage.setItem("uso-del-tiempo-completo", "si");
+        if (puedeCompletarDia(calcularTotal())) {
+            guardarDia();
+            localStorage.setItem(claveCompletado, "si");
         }
     });
 
-    actualizarEnlaceUsoTiempo();
+    window.addEventListener("pageshow", cargarDia);
+    cargarDia();
 }

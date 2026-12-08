@@ -1808,3 +1808,35 @@ a.perfil-continuar {
     padding: 12px;
     margin-inline: auto;
 }
+
+/* Al abrir Uso del tiempo, mostrar únicamente esa actividad dentro del perfil. */
+.perfil:has(> #uso-del-tiempo:target) > :not(#uso-del-tiempo) {
+  display: none;
+}
+
+/* Mostrar el enlace de regreso cuando se entra desde la tarjeta Matriz. */
+.perfil:has(> #matriz:target) #prioridades .volver-ejercicios {
+    display: inline-block;
+}
+
+/* Mostrar el enlace de regreso al abrir Calendario desde el menú. */
+.calendario #horario-semanal .volver-ejercicios {
+    display: inline-block;
+}
+
+/* Indicar que la encuesta está pendiente de desbloquear. */
+.encuesta-acciones a.btn[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: default;
+}
+
+#actividades #agregar-actividad-del-dia {
+  display: inline-flex;
+  align-items: center;
+  margin: 8px 0 12px;
+  text-decoration: none;
+}
+
+#actividades #lista-actividades {
+  clear: both;
+}

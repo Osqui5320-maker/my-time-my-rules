@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Perfil | My Time, My rules</title>
+  <title>Perfil | My time, My rules</title>
 
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -16,13 +16,18 @@
       display: none;
     }
 
-    /* Los dos enlaces de Inicio llevan al formulario y a su resultado. */
+    /* Ambas rutas abren el formulario de prioridades y su resultado. */
     .perfil:has(:is(#matriz, #prioridades):target) > :not(#prioridades) {
       display: none;
     }
 
-    /* prioridades.js llena estas listas al clasificar cada actividad. */
+    /* Mostrar la matriz cuando haya al menos una actividad clasificada. */
     #resultado-matriz:not(:has(ul > li)) {
+      display: none;
+    }
+
+    /* Al abrir Ver mis resultados, mostrar solo el estilo de organización. */
+    .perfil:has(> #mi-estilo:target) > :not(#mi-estilo) {
       display: none;
     }
   </style>
@@ -41,14 +46,18 @@
         <h1>Mi perfil</h1>
       </div>
 
-      <section class="card" aria-labelledby="titulo-estilo">
+      <section id="mi-estilo" class="card" aria-labelledby="titulo-estilo">
         <h2 id="titulo-estilo">Mi estilo de organización</h2>
-
-        <iframe id="resultado-estilo"
-          title="Resultado de mi estilo de organización"
-          src="https://script.google.com/a/macros/up.edu.mx/s/AKfycbwihg3v3MYbBChcxGv7X9Lfn8VGrdYGFZjCDwZZwBkk4PvOR2io86xaNciss7oDaQSF/exec"
-          style="display: block; width: 100%; height: 90px; border: 0;">
-        </iframe>
+        <a class="btn" href="index.html"
+        style="display: inline-block; margin: 0.5rem 0 1rem;">
+        ← Volver al inicio
+      </a>
+      <iframe
+      id="resultado-estilo"
+      title="Resultado de mi estilo de organización"
+      src="https://script.google.com/a/macros/up.edu.mx/s/AKfycbwihg3v3MYbBChcxGv7X9Lfn8VGrdYGFZjCDwZZwBkk4PvOR2io86xaNciss7oDaQSF/exec"
+      style="display: block; width: 100%; height: 18rem; border: 0;">
+      </iframe>
       </section>
 
       <section class="card perfil-tips" aria-labelledby="titulo-tips">
@@ -215,6 +224,8 @@
       window.location.href = "index.html";
     });
   </script>
+
+  <script src="navegacion.js"></script>
 </body>
 
 </html>

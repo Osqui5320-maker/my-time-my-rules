@@ -1840,3 +1840,9 @@ a.perfil-continuar {
 #actividades #lista-actividades {
   clear: both;
 }
+
+.tabs .tab[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  text-decoration: none;
+}

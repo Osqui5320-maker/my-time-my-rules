@@ -121,6 +121,11 @@
           </p>
 
           <div class="encuesta-acciones">
+            <div id="acceso-resultados" hidden>
+              <a class="btn" href="perfil.html#mi-estilo">
+                Ver mis resultados
+              </a>
+            </div>
             <a id="responder-encuesta" class="btn actividad-bloqueada" data-ruta="https://forms.gle/PciEby4PAjUAKcrY6"
               target="_blank" rel="noopener" aria-disabled="true">
               Responder encuesta
@@ -140,6 +145,7 @@
         <a class="tab" href="calendario.html">Calendario</a>
         <a class="tab" href="agregar.html">Agregar</a>
         <a class="tab" href="perfil.html">Mi perfil</a>
+        
       </div>
     </nav>
   </div>
@@ -218,6 +224,7 @@
 
       const usoCompleto = completados[0];
       const encuestaCompleta = completados[1];
+      document.getElementById("acceso-resultados").hidden = !encuestaCompleta;
 
       confirmarEncuesta.disabled = !usoCompleto || encuestaCompleta;
       confirmarEncuesta.textContent = encuestaCompleta
@@ -262,6 +269,7 @@
     window.addEventListener("storage", actualizarRecorrido);
     actualizarRecorrido();
   </script>
+  <script src="navegacion.js"></script>
 </body>
 
 </html>

@@ -119,10 +119,25 @@
   selectorDia.addEventListener("change", cargarDia);
 
   botonTerminar.addEventListener("click", () => {
-    if (!resumirDia().puedeTerminar) {
-      actualizarPantalla();
-      return;
-    }
+  if (!resumirDia().puedeTerminar) {
+    actualizarPantalla();
+    return;
+  }
+
+  guardarDia();
+
+  if (recorridoCompleto()) {
+    const dia = selectorDia.selectedOptions[0].textContent;
+    aviso.textContent = `Guardaste los cambios del día: ${dia}.`;
+    return;
+  }
+
+  localStorage.setItem("uso-del-tiempo-completo", "si");
+  aviso.textContent = "";
+  botonTerminar.hidden = true;
+  reflexion.hidden = false;
+  tituloReflexion.focus();
+});
 
     guardarDia();
     localStorage.setItem("uso-del-tiempo-completo", "si");

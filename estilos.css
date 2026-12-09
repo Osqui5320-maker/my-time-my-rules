@@ -1975,7 +1975,7 @@ a.perfil-continuar {
 
 /* El recuadro completo es el globo de Pantonio */
 .perfil .consejo-prioridades:has(.pantonio-recomendacion) {
-  --ancho-pantonio: clamp(60px, 9vw, 96px);
+  --ancho-pantonio: clamp(90px, 13vw, 145px);
   --separacion: 16px;
 
   position: relative;
@@ -2005,7 +2005,9 @@ a.perfil-continuar {
   top: 0;
   right: calc(100% + var(--separacion));
   width: var(--ancho-pantonio);
-  height: auto;
+  height: 100%;
+  object-fit: contain;
+  object-position: right top;
 }
 
 /* Punta del globo dirigida hacia Pantonio */
@@ -2029,7 +2031,7 @@ a.perfil-continuar {
 
 @media (max-width: 540px) {
   .perfil .consejo-prioridades:has(.pantonio-recomendacion) {
-    --ancho-pantonio: 52px;
+    --ancho-pantonio: 72px;
     --separacion: 12px;
     padding: 12px 14px;
   }

@@ -277,6 +277,50 @@
     </nav>
   </div>
 
+  <script>
+  function recorridoCompleto() {
+    const pasos = [
+      "uso-del-tiempo-completo",
+      "encuesta-completa",
+      "prioridades-completo",
+      "horario-semanal-completo"
+    ];
+
+    return pasos.every(clave => localStorage.getItem(clave) === "si");
+  }
+
+  function actualizarModoPerfil() {
+    const completo = recorridoCompleto();
+
+    // Si llega desde un enlace antiguo al resultado, muestra el perfil completo.
+    if (completo && location.hash === "#mi-estilo") {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+
+    document.getElementById("mi-estilo").hidden = completo;
+
+    document.querySelectorAll(".perfil .volver-ejercicios").forEach(enlace => {
+      enlace.hidden = completo;
+    });
+
+    document.getElementById("terminar-registro-horas").textContent =
+      completo ? "Guardar cambios del día" : "Terminar registro";
+
+    document.getElementById("completar-prioridades").textContent =
+      completo ? "Guardar cambios en la matriz" : "Completar matriz y volver al inicio";
+
+    if (completo) {
+      document.getElementById("reflexion-registro-horas").hidden = true;
+      document.getElementById("terminar-registro-horas").hidden = false;
+    }
+  }
+
+  actualizarModoPerfil();
+  window.addEventListener("pageshow", actualizarModoPerfil);
+  window.addEventListener("storage", actualizarModoPerfil);
+  window.addEventListener("hashchange", actualizarModoPerfil);
+</script>
+
   <script src="uso-del-tiempo.js"></script>
   <script src="prioridades.js"></script>
 

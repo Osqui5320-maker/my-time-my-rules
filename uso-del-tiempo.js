@@ -34,12 +34,12 @@
 
     for (const campo of camposHoras) {
       if (!campo.validity.valid) camposValidos = false;
+
       if (Number.isFinite(campo.valueAsNumber)) {
         total += campo.valueAsNumber;
       }
     }
 
-    // Evita que la suma de horas decimales muestre un exceso por redondeo.
     total = Math.round(total * 1000000) / 1000000;
 
     return {
@@ -56,6 +56,9 @@
     reflexion.hidden = true;
     botonTerminar.hidden = false;
     botonTerminar.disabled = !estado.puedeTerminar;
+    botonTerminar.textContent = recorridoCompleto()
+      ? "Guardar cambios del día"
+      : "Terminar registro";
 
     etiquetaSaldo.textContent = exceso
       ? "Horas por encima de 24"
@@ -63,17 +66,18 @@
 
     if (estado.camposValidos) {
       totalHoras.textContent = formatoHoras.format(estado.total) + " h";
-      saldoHoras.textContent = formatoHoras.format(Math.abs(24 - estado.total)) + " h";
+      saldoHoras.textContent =
+        formatoHoras.format(Math.abs(24 - estado.total)) + " h";
     } else {
       totalHoras.textContent = "—";
       saldoHoras.textContent = "—";
     }
 
-    if (exceso) {
+    if (!estado.camposValidos) {
+      aviso.textContent = "Ingresa entre 0 y 24 horas en cada actividad.";
+    } else if (exceso) {
       aviso.textContent =
-        "¡Ups, Pantera! El día tiene 24 horas. Revisa las horas de tus actividades antes de terminar.";
-    } else if (!estado.camposValidos) {
-      aviso.textContent = "Ingresa una cantidad entre 0 y 24 horas en cada actividad.";
+        "¡Ups, Pantera! El día tiene 24 horas. Revisa las horas antes de terminar.";
     } else {
       aviso.textContent = "";
     }
@@ -82,17 +86,35 @@
   }
 
   function cargarDia() {
-    const horasDelDia = leerRegistro()[selectorDia.value] || [];
+    let horas = leerRegistro()[selectorDia.value] || [];
+
+    // La tabla anterior tenía dos filas de Deportes y dos de Varios.
+    // Al abrir un registro antiguo, juntamos las horas de cada categoría.
+    if (horas.length === 13 && camposHoras.length === 11) {
+      const sumarFilas = (a, b) => {
+        if (a === "" && b === "") return "";
+        return String(Number(a || 0) + Number(b || 0));
+      };
+
+      horas = [
+        ...horas.slice(0, 8),
+        sumarFilas(horas[8], horas[10]),
+        sumarFilas(horas[9], horas[11]),
+        horas[12]
+      ];
+    }
 
     camposHoras.forEach((campo, indice) => {
-      campo.value = horasDelDia[indice] ?? "";
+      campo.value = horas[indice] ?? "";
     });
 
     actualizarPantalla();
   }
 
-  for (const celda of seccion.querySelectorAll("tbody td")) {
-    const categoria = celda.previousElementSibling.textContent.trim();
+  // Crear una casilla en la columna «Horas» de cada categoría.
+  for (const fila of seccion.querySelectorAll("tbody tr")) {
+    const categoria = fila.querySelector("th").textContent.trim();
+    const celda = fila.querySelector("td");
     const campo = document.createElement("input");
 
     campo.type = "number";
@@ -119,29 +141,20 @@
   selectorDia.addEventListener("change", cargarDia);
 
   botonTerminar.addEventListener("click", () => {
-  if (!resumirDia().puedeTerminar) {
-    actualizarPantalla();
-    return;
-  }
-
-  guardarDia();
-
-  if (recorridoCompleto()) {
-    const dia = selectorDia.selectedOptions[0].textContent;
-    aviso.textContent = `Guardaste los cambios del día: ${dia}.`;
-    return;
-  }
-
-  localStorage.setItem("uso-del-tiempo-completo", "si");
-  aviso.textContent = "";
-  botonTerminar.hidden = true;
-  reflexion.hidden = false;
-  tituloReflexion.focus();
-});
+    if (!resumirDia().puedeTerminar) {
+      actualizarPantalla();
+      return;
+    }
 
     guardarDia();
-    localStorage.setItem("uso-del-tiempo-completo", "si");
 
+    if (recorridoCompleto()) {
+      const dia = selectorDia.selectedOptions[0].textContent;
+      aviso.textContent = `Guardaste los cambios del día: ${dia}.`;
+      return;
+    }
+
+    localStorage.setItem("uso-del-tiempo-completo", "si");
     aviso.textContent = "";
     botonTerminar.hidden = true;
     reflexion.hidden = false;

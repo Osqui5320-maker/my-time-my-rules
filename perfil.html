@@ -293,12 +293,7 @@
     const completo = recorridoCompleto();
 
     // Si llega desde un enlace antiguo al resultado, muestra el perfil completo.
-    if (completo && location.hash === "#mi-estilo") {
-      history.replaceState(null, "", location.pathname + location.search);
-    }
-
-    document.getElementById("mi-estilo").hidden = completo;
-
+    document.querySelector("#mi-estilo a.btn").hidden = completo;
     document.querySelectorAll(".perfil .volver-ejercicios").forEach(enlace => {
       enlace.hidden = completo;
     });

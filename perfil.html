@@ -325,17 +325,24 @@
   <script src="prioridades.js"></script>
 
   <script>
-    document.getElementById("completar-prioridades").addEventListener("click", function () {
-      if (!document.querySelector("#lista-prioridades > li")) {
-        document.getElementById("aviso-prioridades").textContent =
-          "Agrega al menos una prioridad para continuar.";
-        return;
-      }
+  const botonMatriz = document.getElementById("completar-prioridades");
+  const avisoMatriz = document.getElementById("aviso-prioridades");
 
-      localStorage.setItem("prioridades-completo", "si");
-      window.location.href = "index.html";
-    });
-  </script>
+  botonMatriz.addEventListener("click", () => {
+    if (recorridoCompleto()) {
+      avisoMatriz.textContent = "Tus cambios en la matriz están guardados.";
+      return;
+    }
+
+    if (!document.querySelector("#lista-prioridades > li")) {
+      avisoMatriz.textContent = "Agrega al menos una prioridad para continuar.";
+      return;
+    }
+
+    localStorage.setItem("prioridades-completo", "si");
+    window.location.href = "index.html";
+  });
+</script>
 
   <script src="navegacion.js"></script>
 </body>

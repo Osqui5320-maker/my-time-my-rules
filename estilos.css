@@ -1897,3 +1897,20 @@ a.perfil-continuar {
 .consejo-prioridades p + p {
   margin-top: 0.5rem;
 }
+
+.pantonio-recomendacion {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.pantonio-recomendacion img {
+  width: clamp(64px, 12vw, 92px);
+  height: auto;
+  flex: none;
+}
+
+.consejo-prioridades .pantonio-recomendacion h3 {
+  margin: 0;
+}

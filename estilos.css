@@ -1898,19 +1898,77 @@ a.perfil-continuar {
   margin-top: 0.5rem;
 }
 
+/* Pantonio y su globo de diálogo */
+.consejo-prioridades:has(> .pantonio-recomendacion) {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
 .pantonio-recomendacion {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 0.75rem;
+  display: grid;
+  grid-template-columns: clamp(64px, 10vw, 108px) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+  max-width: 850px;
+  margin: 16px auto;
 }
 
-.pantonio-recomendacion img {
-  width: clamp(64px, 12vw, 92px);
+.pantonio-recomendacion > img {
+  display: block;
+  width: 100%;
   height: auto;
-  flex: none;
 }
 
-.consejo-prioridades .pantonio-recomendacion h3 {
+.pantonio-globo-dialogo {
+  position: relative;
+  padding: 16px 20px;
+  background: #fff;
+  border: 1px solid #cbb995;
+  border-radius: 18px;
+  color: #182d4d;
+}
+
+/* La punta sale del borde izquierdo y apunta hacia Pantonio. */
+.pantonio-globo-dialogo::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border-left: 1px solid #cbb995;
+  border-bottom: 1px solid #cbb995;
+  transform: rotate(45deg);
+}
+
+.pantonio-globo-dialogo h3 {
+  margin: 0 0 8px;
+  color: #850024;
+  font-size: 1rem;
+}
+
+.pantonio-globo-dialogo p {
   margin: 0;
+  line-height: 1.5;
+}
+
+.pantonio-globo-dialogo p + p {
+  margin-top: 8px;
+}
+
+@media (max-width: 540px) {
+  .pantonio-recomendacion {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .pantonio-globo-dialogo {
+    padding: 12px 14px;
+  }
+
+  .pantonio-globo-dialogo::before {
+    top: 13px;
+  }
 }

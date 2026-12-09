@@ -1972,3 +1972,65 @@ a.perfil-continuar {
     top: 13px;
   }
 }
+
+/* El recuadro completo es el globo de Pantonio */
+.perfil .consejo-prioridades:has(.pantonio-recomendacion) {
+  --ancho-pantonio: clamp(60px, 9vw, 96px);
+  --separacion: 16px;
+
+  position: relative;
+  box-sizing: border-box;
+  min-height: 120px;
+  margin: 20px 0 20px calc(var(--ancho-pantonio) + var(--separacion));
+  padding: 16px 20px;
+  background: #fff;
+  border: 1px solid #cbb995;
+  border-radius: 18px;
+  color: #182d4d;
+}
+
+/* El título y los párrafos comparten el interior del globo */
+.perfil .consejo-prioridades .pantonio-recomendacion,
+.perfil .consejo-prioridades .pantonio-globo-dialogo {
+  display: contents;
+}
+
+.perfil .consejo-prioridades .pantonio-globo-dialogo::before {
+  content: none;
+}
+
+/* Pantonio queda fuera del globo, junto a la punta */
+.perfil .consejo-prioridades .pantonio-recomendacion > img {
+  position: absolute;
+  top: 0;
+  right: calc(100% + var(--separacion));
+  width: var(--ancho-pantonio);
+  height: auto;
+}
+
+/* Punta del globo dirigida hacia Pantonio */
+.perfil .consejo-prioridades:has(.pantonio-recomendacion)::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border-left: 1px solid #cbb995;
+  border-bottom: 1px solid #cbb995;
+  transform: rotate(45deg);
+}
+
+.perfil .consejo-prioridades .pantonio-recomendacion h3 {
+  margin: 0 0 8px;
+  color: #850024;
+}
+
+@media (max-width: 540px) {
+  .perfil .consejo-prioridades:has(.pantonio-recomendacion) {
+    --ancho-pantonio: 52px;
+    --separacion: 12px;
+    padding: 12px 14px;
+  }
+}

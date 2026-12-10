@@ -91,6 +91,7 @@
 
   function crearTarjeta(prioridad) {
     const item = document.createElement("li");
+    item.dataset.prioridadId = prioridad.id;
 
     item.innerHTML = `
       <h3></h3>
@@ -294,6 +295,165 @@
     configurarCantidad(campos.cantidad, campos.unidad.value);
   });
 
+  const mensajeGuia = document.getElementById("mensaje-guia-prioridades");
+  const botonGuia = document.getElementById("avanzar-guia-prioridades");
+  const globoGuia = botonGuia.closest("aside");
+  const bienvenida = globoGuia.querySelectorAll(".pantonio-globo-dialogo > p:not(#mensaje-guia-prioridades)");
+
+  let pasoGuia = "bienvenida";
+  let idPrioridadGuiada = "";
+
+  function mostrarInstruccion(paso, texto, textoBoton, campo) {
+    pasoGuia = paso;
+
+    bienvenida.forEach(parrafo => {
+      parrafo.hidden = true;
+    });
+
+    mensajeGuia.hidden = false;
+    mensajeGuia.textContent = texto;
+    botonGuia.textContent = textoBoton;
+
+    if (campo) campo.focus();
+  }
+
+  function comenzarGuia() {
+    idPrioridadGuiada = "";
+
+    mostrarInstruccion(
+      "actividad",
+      "Pantera, ¿qué tienes pendiente? Escribe una actividad concreta. Por ejemplo: «Estudiar para el examen de matemáticas».",
+      "Ya escribí mi actividad →",
+      campos.actividad
+    );
+  }
+
+  function buscarTarjetaGuiada() {
+    return Array.from(lista.children).find(tarjeta =>
+      tarjeta.dataset.prioridadId === idPrioridadGuiada
+    );
+  }
+
+  function guiarClasificacion(id) {
+    idPrioridadGuiada = id;
+    const tarjeta = buscarTarjetaGuiada();
+    if (!tarjeta) return;
+
+    mostrarInstruccion(
+      "importancia",
+      "Tu actividad ya está guardada. Ahora piensa: ¿qué tanto te ayuda a cumplir una meta? En su tarjeta, elige «Importante» o «No importante».",
+      "Ya elegí la importancia →",
+      tarjeta.querySelector(".importancia-prioridad")
+    );
+  }
+
+  function avanzarGuia() {
+    if (pasoGuia === "bienvenida" || pasoGuia === "terminado") {
+      comenzarGuia();
+      return;
+    }
+
+    if (pasoGuia === "actividad") {
+      if (!campos.actividad.value.trim()) {
+        mensajeGuia.textContent =
+          "Escribe primero qué vas a hacer. Puede ser algo tan concreto como «Leer el capítulo 2».";
+        campos.actividad.focus();
+        return;
+      }
+
+      mostrarInstruccion(
+        "fecha",
+        "¿Qué día vas a realizar esa actividad? Revisa la fecha. Si ya sabes a qué hora empezarás, también puedes anotarla.",
+        "Ya elegí el día →",
+        campos.fecha
+      );
+      return;
+    }
+
+    if (pasoGuia === "fecha") {
+      if (!campos.fecha.reportValidity() || !campos.hora.reportValidity()) return;
+
+      mostrarInstruccion(
+        "duracion",
+        "¿Cuánto tiempo le vas a dedicar ese día? Escribe la cantidad y elige la unidad. Por ejemplo, para estudiar media hora, escribe 30 y elige «Minutos».",
+        "Ya indiqué el tiempo →",
+        campos.cantidad
+      );
+      return;
+    }
+
+    if (pasoGuia === "duracion") {
+      if (!formulario.reportValidity()) return;
+
+      mostrarInstruccion(
+        "guardar",
+        "Revisa tu actividad, la fecha y el tiempo. Cuando estés listo, pulsa «Agregar prioridad» para guardarla y pasar a la matriz.",
+        "Agregar prioridad",
+        botonGuia
+      );
+      return;
+    }
+
+    if (pasoGuia === "guardar") {
+      formulario.requestSubmit();
+      return;
+    }
+
+    const tarjeta = buscarTarjetaGuiada();
+
+    if (!tarjeta) {
+      comenzarGuia();
+      return;
+    }
+
+    const importancia = tarjeta.querySelector(".importancia-prioridad");
+    const urgencia = tarjeta.querySelector(".urgencia-prioridad");
+
+    if (!importancia.value) {
+      mensajeGuia.textContent =
+        "En la tarjeta de tu actividad, elige primero si es importante para ti.";
+      importancia.focus();
+      return;
+    }
+
+    if (pasoGuia === "importancia") {
+      mostrarInstruccion(
+        "urgencia",
+        "Ahora revisa el plazo. ¿Necesitas atender esta actividad pronto o puede esperar? Elige «Urgente» o «No urgente».",
+        "Ver en qué cuadrante quedó →",
+        urgencia
+      );
+      return;
+    }
+
+    if (!urgencia.value) {
+      mensajeGuia.textContent =
+        "Elige la urgencia de tu actividad para ver dónde quedó en la matriz.";
+      urgencia.focus();
+      return;
+    }
+
+    const cuadrantes = {
+      "si-si": "Hacer",
+      "si-no": "Programar",
+      "no-si": "Delegar",
+      "no-no": "Eliminar"
+    };
+
+    const cuadrante = cuadrantes[importancia.value + "-" + urgencia.value];
+    const nombre = tarjeta.querySelector("h3").textContent;
+
+    mostrarInstruccion(
+      "terminado",
+      `¡Listo, Pantera! «${nombre}» quedó en el cuadrante «${cuadrante}». Puedes revisarla en tu matriz o empezar otra actividad.`,
+      "Guiarme con otra actividad →",
+      botonGuia
+    );
+  }
+
+  // Un clic en el texto o en el botón avanza una sola vez.
+  globoGuia.addEventListener("click", avanzarGuia);
+  
   formulario.addEventListener("submit", evento => {
     evento.preventDefault();
 
@@ -330,7 +490,12 @@
     formulario.reset();
     campos.fecha.value = hoyLocal();
     configurarCantidad(campos.cantidad, campos.unidad.value);
-    campos.actividad.focus();
+    if (pasoGuia === "bienvenida" || pasoGuia === "terminado") {
+      campos.actividad.focus();
+    } else {
+      const prioridadGuardada = prioridades[prioridades.length - 1];
+      guiarClasificacion(prioridadGuardada.id);
+    }
   });
 
   campos.fecha.value ||= hoyLocal();

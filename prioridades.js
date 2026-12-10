@@ -28,6 +28,7 @@
         prioridad.id = crypto.randomUUID();
         cambios = true;
       }
+
       if (!prioridad.fecha) {
         prioridad.fecha = hoyLocal();
         cambios = true;
@@ -41,6 +42,7 @@
   function modificar(id, cambios) {
     const prioridades = leer();
     const prioridad = prioridades.find(item => item.id === id);
+
     if (!prioridad) {
       mostrarPrioridades();
       return false;
@@ -64,7 +66,8 @@
     }
 
     for (const prioridad of leer()) {
-      const cuadrante = cuadrantes[prioridad.importancia + "-" + prioridad.urgencia];
+      const ubicacion = prioridad.importancia + "-" + prioridad.urgencia;
+      const cuadrante = cuadrantes[ubicacion];
       if (!cuadrante) continue;
 
       const item = document.createElement("li");
@@ -75,6 +78,7 @@
 
   function configurarCantidad(campo, unidad) {
     const enHoras = unidad === "horas";
+
     campo.min = enHoras ? "0.0166" : "1";
     campo.max = enHoras ? "24" : "1440";
     campo.step = enHoras ? "any" : "1";
@@ -84,6 +88,7 @@
   function textoDuracion(minutos) {
     const horas = Math.floor(minutos / 60);
     const resto = minutos % 60;
+
     if (!horas) return `${resto} min`;
     if (!resto) return `${horas} h`;
     return `${horas} h ${resto} min`;
@@ -95,6 +100,7 @@
 
     item.innerHTML = `
       <h3></h3>
+
       <button class="eliminar-prioridad" type="button" title="Eliminar prioridad">
         <span aria-hidden="true">×</span>
       </button>
@@ -105,6 +111,7 @@
         <label>Fecha en el calendario
           <input class="fecha-programada" type="date" required>
         </label>
+
         <label>Hora de inicio (opcional)
           <input class="hora-programada" type="time">
         </label>
@@ -116,6 +123,7 @@
         <label>Cambiar tiempo previsto
           <input class="cantidad-prioridad" type="number" required>
         </label>
+
         <label>Unidad
           <select class="unidad-prioridad">
             <option value="minutos">Minutos</option>
@@ -129,6 +137,7 @@
 
       <fieldset class="clasificacion-prioridad">
         <legend>Clasificar en la matriz</legend>
+
         <label>Importancia
           <select class="importancia-prioridad">
             <option value="">Selecciona</option>
@@ -136,6 +145,7 @@
             <option value="no">No importante</option>
           </select>
         </label>
+
         <label>Urgencia
           <select class="urgencia-prioridad">
             <option value="">Selecciona</option>
@@ -154,6 +164,7 @@
             <option value="sobro">Me sobró tiempo</option>
           </select>
         </label>
+
         <label>Observación
           <textarea rows="2"></textarea>
         </label>
@@ -199,14 +210,17 @@
 
     function mostrarTiempo() {
       configurarCantidad(cantidad, unidad.value);
+
       cantidad.value = unidad.value === "horas"
         ? String(Number((minutos / 60).toFixed(4)))
         : String(minutos);
+
       tiempo.textContent = "Tiempo previsto al día: " + textoDuracion(minutos);
     }
 
     function guardarMinutos(nuevosMinutos) {
       const ajustados = Math.max(1, Math.min(1440, nuevosMinutos));
+
       if (modificar(prioridad.id, { horas: ajustados / 60 })) {
         minutos = ajustados;
         mostrarTiempo();
@@ -237,6 +251,7 @@
 
     const importancia = item.querySelector(".importancia-prioridad");
     const urgencia = item.querySelector(".urgencia-prioridad");
+
     importancia.value = prioridad.importancia || "";
     urgencia.value = prioridad.urgencia || "";
 
@@ -271,7 +286,10 @@
     eliminar.setAttribute("aria-label", "Eliminar " + prioridad.actividad);
 
     eliminar.addEventListener("click", () => {
-      if (!confirm(`¿Eliminar «${prioridad.actividad}» también del calendario?`)) return;
+      if (!confirm(`¿Eliminar «${prioridad.actividad}» también del calendario?`)) {
+        return;
+      }
+
       guardar(leer().filter(fila => fila.id !== prioridad.id));
       mostrarPrioridades();
     });
@@ -295,114 +313,115 @@
     configurarCantidad(campos.cantidad, campos.unidad.value);
   });
 
-  const mensajeGuia = document.getElementById("mensaje-guia-prioridades");
-  const botonGuia = document.getElementById("avanzar-guia-prioridades");
-  const globoGuia = botonGuia.closest("aside");
-  const bienvenida = globoGuia.querySelectorAll(".pantonio-globo-dialogo > p:not(#mensaje-guia-prioridades)");
+  // Guía de Pantonio en el globo de Prioridades.
+  const globo = document.querySelector(
+    '#prioridades aside[aria-labelledby="titulo-consejo-prioridades"]'
+  );
+  const dialogo = globo.querySelector(".pantonio-globo-dialogo");
+  const mensaje = dialogo.querySelector("[aria-live]") || document.createElement("p");
+  const avanzar = dialogo.querySelector("button") || document.createElement("button");
 
-  let pasoGuia = "bienvenida";
-  let idPrioridadGuiada = "";
+  mensaje.setAttribute("aria-live", "polite");
+  mensaje.hidden = true;
+  avanzar.type = "button";
+  avanzar.textContent = "Empezar paso a paso →";
+  dialogo.append(mensaje, avanzar);
 
-  function mostrarInstruccion(paso, texto, textoBoton, campo) {
-    pasoGuia = paso;
+  const introduccion = Array.from(dialogo.querySelectorAll("p"))
+    .filter(parrafo => parrafo !== mensaje);
 
-    bienvenida.forEach(parrafo => {
+  let paso = "inicio";
+  let prioridadGuiada = "";
+
+  function indicar(nuevoPaso, texto, accion, campo) {
+    paso = nuevoPaso;
+
+    introduccion.forEach(parrafo => {
       parrafo.hidden = true;
     });
 
-    mensajeGuia.hidden = false;
-    mensajeGuia.textContent = texto;
-    botonGuia.textContent = textoBoton;
+    mensaje.hidden = false;
+    mensaje.textContent = texto;
+    avanzar.textContent = accion;
 
-    if (campo) campo.focus();
+    if (campo) campo.focus({ preventScroll: true });
   }
 
-  function comenzarGuia() {
-    idPrioridadGuiada = "";
-
-    mostrarInstruccion(
-      "actividad",
-      "Pantera, ¿qué tienes pendiente? Escribe una actividad concreta. Por ejemplo: «Estudiar para el examen de matemáticas».",
+  function iniciarGuia() {
+    indicar(
+      "nombre",
+      "¿Qué necesitas hacer? Escribe una actividad concreta, como «Estudiar para el examen».",
       "Ya escribí mi actividad →",
       campos.actividad
     );
   }
 
-  function buscarTarjetaGuiada() {
-    return Array.from(lista.children).find(tarjeta =>
-      tarjeta.dataset.prioridadId === idPrioridadGuiada
-    );
-  }
-
   function guiarClasificacion(id) {
-    idPrioridadGuiada = id;
-    const tarjeta = buscarTarjetaGuiada();
-    if (!tarjeta) return;
+    prioridadGuiada = id;
 
-    mostrarInstruccion(
+    indicar(
       "importancia",
-      "Tu actividad ya está guardada. Ahora piensa: ¿qué tanto te ayuda a cumplir una meta? En su tarjeta, elige «Importante» o «No importante».",
-      "Ya elegí la importancia →",
-      tarjeta.querySelector(".importancia-prioridad")
+      "Tu actividad está guardada. En su tarjeta, elige si es importante para alcanzar tu meta.",
+      "Ya elegí la importancia →"
     );
   }
 
-  function avanzarGuia() {
-    if (pasoGuia === "bienvenida" || pasoGuia === "terminado") {
-      comenzarGuia();
-      return;
-    }
-
-    if (pasoGuia === "actividad") {
-      if (!campos.actividad.value.trim()) {
-        mensajeGuia.textContent =
-          "Escribe primero qué vas a hacer. Puede ser algo tan concreto como «Leer el capítulo 2».";
-        campos.actividad.focus();
+  // Un clic en el botón o en el texto del globo avanza un paso.
+  globo.addEventListener("click", () => {
+    switch (paso) {
+      case "inicio":
+      case "fin":
+        iniciarGuia();
         return;
-      }
 
-      mostrarInstruccion(
-        "fecha",
-        "¿Qué día vas a realizar esa actividad? Revisa la fecha. Si ya sabes a qué hora empezarás, también puedes anotarla.",
-        "Ya elegí el día →",
-        campos.fecha
-      );
-      return;
+      case "nombre":
+        if (!campos.actividad.value.trim()) {
+          mensaje.textContent =
+            "Escribe el nombre de tu actividad y vuelve a pulsar el globo.";
+          campos.actividad.focus();
+          return;
+        }
+
+        indicar(
+          "fecha",
+          "Elige el día en que harás la actividad. También puedes anotar una hora de inicio.",
+          "Ya elegí el día →",
+          campos.fecha
+        );
+        return;
+
+      case "fecha":
+        if (!campos.fecha.reportValidity() || !campos.hora.reportValidity()) return;
+
+        indicar(
+          "tiempo",
+          "¿Cuánto tiempo le dedicarás? Escribe una cantidad y elige minutos u horas. Por ejemplo, 45 minutos.",
+          "Continuar →",
+          campos.cantidad
+        );
+        return;
+
+      case "tiempo":
+        if (!formulario.reportValidity()) return;
+
+        indicar(
+          "guardar",
+          "Revisa los datos y pulsa «Agregar prioridad». Después podrás clasificarla.",
+          "Agregar prioridad"
+        );
+        return;
+
+      case "guardar":
+        formulario.requestSubmit();
+        return;
     }
 
-    if (pasoGuia === "fecha") {
-      if (!campos.fecha.reportValidity() || !campos.hora.reportValidity()) return;
-
-      mostrarInstruccion(
-        "duracion",
-        "¿Cuánto tiempo le vas a dedicar ese día? Escribe la cantidad y elige la unidad. Por ejemplo, para estudiar media hora, escribe 30 y elige «Minutos».",
-        "Ya indiqué el tiempo →",
-        campos.cantidad
-      );
-      return;
-    }
-
-    if (pasoGuia === "duracion") {
-      if (!formulario.reportValidity()) return;
-
-      mostrarInstruccion(
-        "guardar",
-        "Revisa tu actividad, la fecha y el tiempo. Cuando estés listo, pulsa «Agregar prioridad» para guardarla y pasar a la matriz.",
-        "Agregar prioridad",
-        botonGuia
-      );
-      return;
-    }
-
-    if (pasoGuia === "guardar") {
-      formulario.requestSubmit();
-      return;
-    }
-
-    const tarjeta = buscarTarjetaGuiada();
+    const tarjeta = Array.from(lista.children).find(
+      item => item.dataset.prioridadId === prioridadGuiada
+    );
 
     if (!tarjeta) {
-      comenzarGuia();
+      iniciarGuia();
       return;
     }
 
@@ -410,25 +429,25 @@
     const urgencia = tarjeta.querySelector(".urgencia-prioridad");
 
     if (!importancia.value) {
-      mensajeGuia.textContent =
-        "En la tarjeta de tu actividad, elige primero si es importante para ti.";
+      mensaje.textContent =
+        "Selecciona la importancia en la tarjeta de tu actividad y vuelve al globo.";
       importancia.focus();
       return;
     }
 
-    if (pasoGuia === "importancia") {
-      mostrarInstruccion(
+    if (paso === "importancia") {
+      indicar(
         "urgencia",
-        "Ahora revisa el plazo. ¿Necesitas atender esta actividad pronto o puede esperar? Elige «Urgente» o «No urgente».",
-        "Ver en qué cuadrante quedó →",
+        "¿Necesitas atenderla pronto o puede esperar? Elige la urgencia en su tarjeta.",
+        "Ver mi cuadrante →",
         urgencia
       );
       return;
     }
 
     if (!urgencia.value) {
-      mensajeGuia.textContent =
-        "Elige la urgencia de tu actividad para ver dónde quedó en la matriz.";
+      mensaje.textContent =
+        "Selecciona la urgencia para ver el cuadrante de tu actividad.";
       urgencia.focus();
       return;
     }
@@ -443,21 +462,18 @@
     const cuadrante = cuadrantes[importancia.value + "-" + urgencia.value];
     const nombre = tarjeta.querySelector("h3").textContent;
 
-    mostrarInstruccion(
-      "terminado",
-      `¡Listo, Pantera! «${nombre}» quedó en el cuadrante «${cuadrante}». Puedes revisarla en tu matriz o empezar otra actividad.`,
-      "Guiarme con otra actividad →",
-      botonGuia
+    indicar(
+      "fin",
+      `¡Listo, Pantera! «${nombre}» quedó en «${cuadrante}».`,
+      "Guiarme con otra actividad →"
     );
-  }
+  });
 
-  // Un clic en el texto o en el botón avanza una sola vez.
-  globoGuia.addEventListener("click", avanzarGuia);
-  
   formulario.addEventListener("submit", evento => {
     evento.preventDefault();
 
     const actividad = campos.actividad.value.trim();
+
     if (!actividad) {
       campos.actividad.value = "";
       campos.actividad.reportValidity();
@@ -470,7 +486,7 @@
     const minutos = Math.round(campos.cantidad.valueAsNumber * factor);
     const prioridades = leer();
 
-    prioridades.push({
+    const nuevaPrioridad = {
       id: crypto.randomUUID(),
       actividad,
       fecha: campos.fecha.value,
@@ -481,8 +497,9 @@
       realizada: false,
       revision: "",
       observacion: ""
-    });
+    };
 
+    prioridades.push(nuevaPrioridad);
     guardar(prioridades);
     mostrarPrioridades();
 
@@ -490,11 +507,11 @@
     formulario.reset();
     campos.fecha.value = hoyLocal();
     configurarCantidad(campos.cantidad, campos.unidad.value);
-    if (pasoGuia === "bienvenida" || pasoGuia === "terminado") {
-      campos.actividad.focus();
+
+    if (["nombre", "fecha", "tiempo", "guardar"].includes(paso)) {
+      guiarClasificacion(nuevaPrioridad.id);
     } else {
-      const prioridadGuardada = prioridades[prioridades.length - 1];
-      guiarClasificacion(prioridadGuardada.id);
+      campos.actividad.focus();
     }
   });
 

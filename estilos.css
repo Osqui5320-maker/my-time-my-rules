@@ -18,34 +18,29 @@ img {
 
 /* Layout: app móvil de una columna (máx. 520px), barra de pestañas fija abajo, una pestaña por ejercicio del formato. */
 :root {
-    --bg: #f4f5ee;
+    --bg: #f7f6f4;
     --surface: #ffffff;
-    --ink: #191b18;
-    --muted: #526054;
-    --line: #e2e5da;
-    --accent: #850024;
+    --ink: #29262a;
+    --muted: #605b60;
+    --line: #ded9d3;
+    --accent: #8a1538;
     --accent-ink: #ffffff;
-    --tint: #f3e1e6;
-    --warn: #9a4a05;
-    --warn-bg: #fdeed9;
-    --bad: #b3261e;
-    --bad-bg: #fbe3e1;
+    --smart-dorado: #c6aa76;
+    --nav: #002d72;
+    --ok: #007a53;
+    --tint: #f6f1e8;
+    --warn: #775516;
+    --warn-bg: #faf3e5;
+    --bad: #c8102e;
+    --bad-bg: #fceef0;
     --cl: 88%;
     --ct: 24%;
-    --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    --font-body: 'Seravek', 'Segoe UI', Arial, sans-serif;
+    --font-display: 'Laurentian Std', Georgia, 'Times New Roman', serif;
 }
 
 @media (prefers-color-scheme:dark) {
     :root:not([data-theme="light"]) {
-        --bg: #f4f5ee;
-        --surface: #ffffff;
-        --ink: #191b18;
-        --muted: #526054;
-        --line: #e2e5da;
-        --accent: #850024;
-        --accent-ink: #ffffff;
-        --tint: #f3e1e6;
         --warn: #f0a35c;
         --warn-bg: #35260f;
         --bad: #ff8f86;
@@ -57,14 +52,6 @@ img {
 }
 
 :root[data-theme="dark"] {
-    --bg: #f4f5ee;
-    --surface: #ffffff;
-    --ink: #191b18;
-    --muted: #526054;
-    --line: #e2e5da;
-    --accent: #850024;
-    --accent-ink: #ffffff;
-    --tint: #f3e1e6;
     --warn: #f0a35c;
     --warn-bg: #35260f;
     --bad: #ff8f86;
@@ -129,7 +116,7 @@ h3 {
 }
 
 .num {
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     font-variant-numeric: tabular-nums
 }
 
@@ -147,9 +134,10 @@ h3 {
 }
 
 .brand {
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     font-weight: 700;
     font-size: 17px;
+    color: var(--accent);
     letter-spacing: -.01em;
     display: flex;
     align-items: center;
@@ -181,7 +169,7 @@ h3 {
     border-radius: 50%;
     border: 1px solid var(--line);
     background: var(--surface);
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     font-weight: 600
 }
 
@@ -254,7 +242,7 @@ h3 {
 
 .stat b {
     display: block;
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     font-size: 30px;
     line-height: 1.05;
     font-variant-numeric: tabular-nums
@@ -299,8 +287,8 @@ h3 {
 }
 
 .alert.ok {
-    background: var(--tint);
-    color: var(--accent)
+    background: #e9f5ef;
+    color: var(--ok)
 }
 
 .full {
@@ -497,7 +485,7 @@ textarea {
     gap: 2px;
     padding: 6px 0;
     border-radius: 10px;
-    color: var(--muted);
+    color: var(--nav);
     font-size: 12px;
     font-weight: 500
 }
@@ -513,7 +501,7 @@ textarea {
 }
 
 .tab[aria-current="page"] {
-    color: var(--accent);
+    color: var(--nav);
     background: var(--tint);
     font-weight: 600
 }
@@ -616,7 +604,7 @@ textarea {
 
 .inicio h1 {
     color: var(--accent);
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-display);
     font-size: clamp(2.25rem, 6vw, 4.5rem);
     font-weight: 500;
     line-height: 1.05;
@@ -635,21 +623,11 @@ textarea {
 }
 
 .inicio-fila a {
-    color: var(--accent);
+    color: var(--nav);
     font-size: 13px;
 }
 
-body:has(.app > .calendario, .app > .inicio, .app > .perfil, .app > .nueva-actividad) {
-    --bg: #f4f3f3;
-    --surface: #ffffff;
-    --ink: #26344a;
-    --muted: #526074;
-    --line: #ded9d8;
-    --accent: #142b52;
-    --accent-ink: #ffffff;
-    --tint: #f3ece0;
-    --smart-dorado: #b39158;
-}
+
 
 /* Pantalla de calendario */
 .calendario {
@@ -659,7 +637,7 @@ body:has(.app > .calendario, .app > .inicio, .app > .perfil, .app > .nueva-activ
 .calendario>h1 {
     margin-bottom: 20px;
     color: var(--accent);
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-display);
     font-size: clamp(2rem, 5vw, 3rem);
     font-weight: 500;
 }
@@ -694,7 +672,7 @@ body:has(.app > .calendario, .app > .inicio, .app > .perfil, .app > .nueva-activ
     min-width: 32px;
     min-height: 32px;
     border-radius: 8px;
-    color: var(--accent);
+    color: var(--nav);
     text-decoration: none;
 }
 
@@ -709,7 +687,7 @@ body:has(.app > .calendario, .app > .inicio, .app > .perfil, .app > .nueva-activ
     border: 1px solid var(--line);
     border-radius: 6px;
     background: var(--surface);
-    color: var(--accent);
+    color: var(--nav);
     font-size: 0.85rem;
 }
 
@@ -880,7 +858,9 @@ body:has(.app > .calendario, .app > .inicio, .app > .perfil, .app > .nueva-activ
 }
 
 .actividad-guardar {
-    width: 100%;
+    width: fit-content;
+    max-width: 100%;
+    padding-inline: 16px;
     min-height: 46px;
     margin-top: 18px;
     border: 0;
@@ -906,7 +886,7 @@ body:has(.app > .calendario, .app > .inicio, .app > .perfil, .app > .nueva-activ
 .perfil h1 {
     margin: 0;
     color: var(--accent);
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-display);
     font-size: clamp(2rem, 5vw, 3rem);
     font-weight: 500;
     line-height: 1.1;
@@ -967,7 +947,7 @@ body:has(.app > .calendario, .app > .inicio, .app > .perfil, .app > .nueva-activ
 .perfil-cuadrante {
     padding: clamp(16px, 3vw, 24px);
     border-radius: 16px;
-    color: #182330;
+    color: var(--ink);
     line-height: 1.5;
 }
 
@@ -1082,7 +1062,7 @@ body:has(.app > .calendario, .app > .inicio, .app > .perfil, .app > .nueva-activ
     padding: 12px;
     border: 1px solid var(--line);
     border-radius: 8px;
-    color: var(--accent);
+    color: var(--nav);
     text-decoration: none;
 }
 
@@ -1153,12 +1133,16 @@ a.perfil-continuar {
     display: none;
 }
 
+#mi-estilo a.btn {
+    background: var(--nav);
+}
+
 .volver-ejercicios {
     display: none;
     margin-top: 16px;
     padding: 10px 18px;
     border-radius: 8px;
-    background: var(--accent);
+    background: var(--nav);
     color: var(--accent-ink);
     font-weight: 600;
     text-decoration: none;
@@ -1253,7 +1237,7 @@ a.perfil-continuar {
 
 .nueva-actividad .actividad-cabecera h1 {
     color: var(--accent);
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-display);
     font-size: clamp(2rem, 5vw, 3rem);
     font-weight: 500;
 }
@@ -1383,12 +1367,13 @@ a.perfil-continuar {
 
 .tabs a[aria-current="page"] {
     background: var(--tint);
-    color: var(--accent);
+    color: var(--nav);
+    box-shadow: inset 0 -3px var(--smart-dorado);
     font-weight: 700;
 }
 
 .perfil-tips {
-    border-inline-start: 3px solid #b0956d;
+    border-inline-start: 3px solid var(--smart-dorado);
 }
 
 .perfil-tip {
@@ -1412,7 +1397,7 @@ a.perfil-continuar {
 
 /* Inicio */
 .inicio-portada {
-    padding: clamp(32px, 7vw, 80px) 16px;
+    padding: clamp(16px, 3vw, 32px) 16px;
     text-align: center;
     background: var(--tint);
     border-radius: 18px;
@@ -1440,7 +1425,7 @@ a.perfil-continuar {
 
 .inicio .inicio-ejercicios a {
     box-sizing: border-box;
-    height: 100%;
+    height: auto;
 }
 
 /* Navegación lateral en computadora */
@@ -1502,21 +1487,20 @@ a.perfil-continuar {
     border: 1px solid #aeb8c5;
     border-radius: 8px;
     background-color: #fff;
-    color: #152c50;
+    color: var(--ink);
     font: inherit;
 }
 
 #actividades select[aria-label="Calendario de Blackboard"] option {
     background-color: #fff;
-    color: #152c50;
+    color: var(--ink);
 }
 
-#actividades [data-actualizar],
-#actividades [data-salir] {
+#actividades :is([data-actualizar], [data-salir]) {
     padding: 8px 12px;
-    border: 1px solid #152c50;
+    border: 1px solid var(--nav);
     border-radius: 8px;
-    background-color: #152c50;
+    background-color: var(--nav);
     color: #fff;
     font: inherit;
     cursor: pointer;
@@ -1575,10 +1559,10 @@ a.perfil-continuar {
     max-width: 60ch;
     margin: 1rem 0 1.5rem;
     padding: 1rem 1.25rem;
-    border: 1px solid #cbb995;
+    border: 1px solid var(--smart-dorado);
     border-radius: 16px 16px 16px 4px;
     background: #faf6ee;
-    color: #152c50;
+    color: var(--ink);
 }
 
 .guia-pantonio p {
@@ -1590,7 +1574,7 @@ a.perfil-continuar {
     margin: 0 0 14px;
     padding: 0;
     background: transparent;
-    color: #142b4d;
+    color: var(--accent);
     font-size: 1.2rem;
     font-weight: 700;
 }
@@ -1599,11 +1583,11 @@ a.perfil-continuar {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     align-items: center;
-    gap: 24px;
+    gap: 16px;
     margin-top: 18px;
-    padding: clamp(18px, 3vw, 32px);
-    background: #f2ebe0;
-    border: 1px solid #e3d8c7;
+    padding: clamp(14px, 2vw, 24px);
+    background: var(--tint);
+    border: 1px solid var(--smart-dorado);
     border-radius: 16px;
 }
 
@@ -1648,7 +1632,7 @@ a.perfil-continuar {
     padding: 12px 16px;
     border-radius: 20px;
     background: #fff;
-    color: #142b4d;
+    color: var(--ink);
 }
 
 .pantonio-globo::before {
@@ -1680,14 +1664,14 @@ a.perfil-continuar {
     padding: 4px 0 4px 24px;
     background: transparent;
     border: 0;
-    border-left: 1px solid #d1c3ad;
+    border-left: 1px solid var(--smart-dorado);
     border-radius: 0;
     box-shadow: none;
 }
 
 .inicio-encuesta h2 {
     margin: 0 0 8px;
-    color: #142b4d;
+    color: var(--accent);
     font-size: 1.125rem;
 }
 
@@ -1700,7 +1684,7 @@ a.perfil-continuar {
     display: flex;
     justify-content: center;
     padding-top: 16px;
-    border-top: 1px solid #d1c3ad;
+    border-top: 1px solid var(--smart-dorado);
 }
 
 .inicio-encuesta .btn,
@@ -1709,9 +1693,9 @@ a.perfil-continuar {
 }
 
 .inicio-accion .btn {
-    border: 1px solid #142b4d;
+    border: 1px solid var(--nav);
     background: transparent;
-    color: #142b4d;
+    color: var(--nav);
 }
 
 @media (max-width: 640px) {
@@ -1723,7 +1707,7 @@ a.perfil-continuar {
     .inicio-paneles .inicio-encuesta {
         padding: 18px 0 0;
         border-left: 0;
-        border-top: 1px solid #d1c3ad;
+        border-top: 1px solid var(--smart-dorado);
     }
 }
 
@@ -1744,9 +1728,9 @@ a.perfil-continuar {
 }
 
 .encuesta-acciones #confirmar-encuesta {
-    border: 1px solid #142b4d;
-    background: transparent;
-    color: #142b4d;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
 }
 
 .encuesta-acciones #confirmar-encuesta:disabled {
@@ -1767,7 +1751,7 @@ a.perfil-continuar {
     max-width: 100%;
     min-height: 40px;
     padding: 8px 12px;
-    border: 1px solid #142b4d;
+    border: 1px solid var(--ink);
     border-radius: 8px;
     font: inherit;
 }
@@ -1775,12 +1759,13 @@ a.perfil-continuar {
 .conexion-calendario select,
 .conexion-calendario button[data-salir] {
     background: #fff;
-    color: #142b4d;
+    color: var(--ink);
 }
 
 .conexion-calendario button[data-conectar],
-.conexion-calendario button[data-actualizar] {
-    background: #142b4d;
+.conexion-calendario button[data-actualizar],
+#actividades [data-actualizar] {
+    background: var(--accent);
     color: #fff;
 }
 
@@ -1859,7 +1844,7 @@ a.perfil-continuar {
   padding: 8px 12px;
 
   font: inherit;
-  color: #182d4d;
+  color: var(--ink);
   background-color: #fff;
   border: 1px solid #929eae;
   border-radius: 8px;
@@ -1871,7 +1856,7 @@ a.perfil-continuar {
 
 #lista-actividades .calendario-actividad select:focus-visible,
 #lista-prioridades .revision-prioridad select:focus-visible {
-  outline: 3px solid #28558a;
+  outline: 3px solid var(--nav);
   outline-offset: 2px;
 }
 
@@ -1879,9 +1864,9 @@ a.perfil-continuar {
   margin: 1rem 0 1.25rem;
   padding: 1rem 1.25rem;
   background-color: #faf6ed;
-  border-left: 4px solid #ac905a;
+  border-left: 4px solid var(--smart-dorado);
   border-radius: 8px;
-  color: #182d4d;
+  color: var(--ink);
 }
 
 .consejo-prioridades h3 {
@@ -1924,9 +1909,9 @@ a.perfil-continuar {
   position: relative;
   padding: 16px 20px;
   background: #fff;
-  border: 1px solid #cbb995;
+  border: 1px solid var(--smart-dorado);
   border-radius: 18px;
-  color: #182d4d;
+  color: var(--ink);
 }
 
 /* La punta sale del borde izquierdo y apunta hacia Pantonio. */
@@ -1938,14 +1923,14 @@ a.perfil-continuar {
   width: 12px;
   height: 12px;
   background: #fff;
-  border-left: 1px solid #cbb995;
-  border-bottom: 1px solid #cbb995;
+  border-left: 1px solid var(--smart-dorado);
+  border-bottom: 1px solid var(--smart-dorado);
   transform: rotate(45deg);
 }
 
 .pantonio-globo-dialogo h3 {
   margin: 0 0 8px;
-  color: #850024;
+  color: var(--accent);
   font-size: 1rem;
 }
 
@@ -1980,13 +1965,14 @@ a.perfil-continuar {
 
   position: relative;
   box-sizing: border-box;
-  min-height: 120px;
+  width: fit-content;
+  max-width: min(68ch, calc(100% - var(--ancho-pantonio) - var(--separacion)));
   margin: 20px 0 20px calc(var(--ancho-pantonio) + var(--separacion));
-  padding: 16px 20px;
+  padding: 12px 16px;
   background: #fff;
-  border: 1px solid #cbb995;
+  border: 1px solid var(--smart-dorado);
   border-radius: 18px;
-  color: #182d4d;
+  color: var(--ink);
 }
 
 /* El título y los párrafos comparten el interior del globo */
@@ -2019,14 +2005,14 @@ a.perfil-continuar {
   width: 12px;
   height: 12px;
   background: #fff;
-  border-left: 1px solid #cbb995;
-  border-bottom: 1px solid #cbb995;
+  border-left: 1px solid var(--smart-dorado);
+  border-bottom: 1px solid var(--smart-dorado);
   transform: rotate(45deg);
 }
 
 .perfil .consejo-prioridades .pantonio-recomendacion h3 {
   margin: 0 0 8px;
-  color: #850024;
+  color: var(--accent);
 }
 
 @media (max-width: 540px) {

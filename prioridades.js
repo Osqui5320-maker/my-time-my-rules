@@ -321,10 +321,10 @@
   const mensaje = dialogo.querySelector("[aria-live]") || document.createElement("p");
   const avanzar = dialogo.querySelector("button") || document.createElement("button");
   
-  mensaje.setAttribute("aria-live", "polite");
-  mensaje.hidden = true;
   avanzar.type = "button";
   avanzar.classList.add("btn");
+  avanzar.style.backgroundColor = "#142b52";
+  avanzar.style.color = "#ffffff";
   avanzar.textContent = "Empezar paso a paso →";
   dialogo.append(mensaje, avanzar);
 

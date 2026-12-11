@@ -324,6 +324,9 @@
   mensaje.setAttribute("aria-live", "polite");
   mensaje.hidden = true;
   avanzar.type = "button";
+  avanzar.style.backgroundColor = "#850024";
+  avanzar.style.color = "#ffffff";
+  avanzar.style.borderColor = "#850024";
   avanzar.textContent = "Empezar paso a paso →";
   dialogo.append(mensaje, avanzar);
 

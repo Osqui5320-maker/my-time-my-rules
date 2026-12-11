@@ -320,15 +320,11 @@
   const dialogo = globo.querySelector(".pantonio-globo-dialogo");
   const mensaje = dialogo.querySelector("[aria-live]") || document.createElement("p");
   const avanzar = dialogo.querySelector("button") || document.createElement("button");
-
+  
   mensaje.setAttribute("aria-live", "polite");
   mensaje.hidden = true;
   avanzar.type = "button";
   avanzar.classList.add("btn");
-  avanzar.textContent = "Empezar paso a paso →";
-  avanzar.style.backgroundColor = "#850024";
-  avanzar.style.color = "#ffffff";
-  avanzar.style.borderColor = "#850024";
   avanzar.textContent = "Empezar paso a paso →";
   dialogo.append(mensaje, avanzar);
 

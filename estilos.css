@@ -2036,3 +2036,14 @@ a.perfil-continuar {
     padding: 12px 14px;
   }
 }
+
+#prioridades .pantonio-globo-dialogo button {
+  background-color: #850024;
+  color: #fff;
+  border-color: #850024;
+}
+
+#prioridades .pantonio-globo-dialogo button:hover {
+  background-color: #65001b;
+  border-color: #65001b;
+}

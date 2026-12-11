@@ -3,17 +3,17 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Inicio | My time, My rules</title>
-
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="estilos.css">
 
   <style>
+    /* Tarjetas del recorrido */
     .inicio .tarjetas-recorrido {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: start;
       gap: 12px;
       margin: 16px 0 0;
       padding: 0;
@@ -25,7 +25,7 @@
       counter-increment: actividad;
     }
 
-    .tarjetas-recorrido > li h3::before {
+    .tarjetas-recorrido:not(.semana-completa) > li h3::before {
       content: counter(actividad) ". ";
     }
 
@@ -35,19 +35,19 @@
       gap: 8px;
       min-width: 0;
       padding: 15px;
-      border: 1px solid #dedbd5;
+      border: 1px solid var(--line);
       border-radius: 10px;
-      background: #fff;
-      color: #182d4d;
+      background: var(--surface);
+      color: var(--ink);
     }
 
     .tarjeta-paso[aria-current="step"] {
-      border-color: #ac905a;
-      box-shadow: inset 0 3px 0 #ac905a;
+      border-color: var(--accent);
+      box-shadow: inset 0 3px 0 var(--accent);
     }
 
     .tarjeta-paso[data-bloqueada="true"] {
-      background: #f8f8f7;
+      background: var(--bg);
     }
 
     .tarjeta-paso h3,
@@ -61,7 +61,7 @@
     }
 
     .tarjeta-paso p {
-      color: #526176;
+      color: var(--muted);
       font-size: 0.88rem;
       line-height: 1.45;
     }
@@ -71,19 +71,19 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px 12px;
-      margin-top: auto;
-      padding-top: 6px;
+      margin-top: 0;
+      padding-top: 2px;
     }
 
     .acciones-paso .enlace-paso {
-      color: #182d4d;
+      color: var(--nav);
       font-size: 0.88rem;
       font-weight: 600;
       text-underline-offset: 3px;
     }
 
     .acciones-paso .enlace-paso[aria-disabled="true"] {
-      color: #626974;
+      color: var(--muted);
       text-decoration: none;
       cursor: default;
     }
@@ -91,9 +91,9 @@
     .confirmacion-encuesta {
       flex-basis: 100%;
       padding: 10px;
-      border: 1px solid #e4dacb;
+      border: 1px solid var(--line);
       border-radius: 8px;
-      background: #faf7f1;
+      background: var(--tint);
     }
 
     .confirmacion-encuesta label {
@@ -109,12 +109,7 @@
       width: 1rem;
       height: 1rem;
       margin: 0;
-      accent-color: #182d4d;
-    }
-
-    #ver-resultados {
-      display: inline-block;
-      margin-top: 8px;
+      accent-color: var(--ink);
     }
 
     #ver-resultados[hidden],
@@ -122,6 +117,7 @@
       display: none;
     }
 
+    /* Avance durante el primer recorrido */
     .ruta-pantonio {
       display: flex;
       flex-wrap: wrap;
@@ -129,7 +125,7 @@
       margin: 8px 0 0;
       padding: 0;
       list-style: none;
-      color: #526176;
+      color: var(--muted);
       font-size: 0.9rem;
     }
 
@@ -139,7 +135,7 @@
     }
 
     .ruta-pantonio li[aria-current="step"] {
-      color: #182d4d;
+      color: var(--ink);
       font-weight: 700;
     }
 
@@ -147,24 +143,32 @@
       content: " ✓";
     }
 
+    /* Bienvenida */
     .inicio .bienvenida-pantonio {
       display: grid;
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
       align-items: center;
-      gap: clamp(20px, 4vw, 48px);
-      padding: clamp(20px, 3vw, 36px);
-      border: 1px solid #e4dacb;
+      gap: clamp(16px, 3vw, 32px);
+      padding: clamp(16px, 2.5vw, 28px);
+      border: 1px solid var(--line);
       border-radius: 16px;
-      background: #f2ebdf;
-      color: #182d4d;
+      background: var(--tint);
+      color: var(--ink);
     }
 
     .bienvenida-pantonio .inicio-portada {
       min-width: 0;
+      margin: 0;
       padding: 0;
       border: 0;
       background: transparent;
       box-shadow: none;
+      text-align: left;
+    }
+
+    .bienvenida-pantonio h1 {
+      font-size: clamp(1.9rem, 3vw, 2.8rem);
+      line-height: 1.1;
     }
 
     .bienvenida-pantonio .inicio-portada p:last-child {
@@ -177,14 +181,14 @@
       gap: 14px;
       min-width: 0;
       padding-left: clamp(15px, 2vw, 28px);
-      border-left: 1px solid #d6cbb9;
+      border-left: 1px solid var(--smart-dorado);
     }
 
     .pantonio-acompanante img {
       display: block;
       flex: 0 0 auto;
       width: clamp(95px, 9vw, 140px);
-      height: clamp(145px, 14vw, 195px);
+      height: clamp(104px, 10vw, 142px);
       object-fit: contain;
     }
 
@@ -194,7 +198,7 @@
       min-width: 0;
       padding: 15px 17px;
       border-radius: 15px;
-      background: #fff;
+      background: var(--surface);
     }
 
     .pantonio-globo p {
@@ -214,7 +218,7 @@
       .pantonio-acompanante {
         padding: 16px 0 0;
         border-left: 0;
-        border-top: 1px solid #d6cbb9;
+        border-top: 1px solid var(--smart-dorado);
       }
     }
 
@@ -229,7 +233,7 @@
 
       .pantonio-acompanante img {
         width: 82px;
-        height: 130px;
+        height: 100px;
       }
     }
   </style>
@@ -244,19 +248,11 @@
     </header>
 
     <main class="inicio">
-      <!-- Primero, la bienvenida con Pantonio. -->
       <section class="bienvenida-pantonio" aria-labelledby="titulo-inicio">
         <div class="inicio-portada">
-          <h1 id="titulo-inicio">¡Bienvenido Pantera!</h1>
-
-          <p>
-            Este es un espacio para que aprendas a organizar tu tiempo con las
-            estrategias que más se adapten a tus necesidades.
-          </p>
-
-          <p>
-            Para comenzar, debes completar algunas actividades.
-            Pantonio te guiará en tu recorrido.
+          <h1 id="titulo-inicio">¡Bienvenido, Pantera!</h1>
+          <p id="resumen-inicio">
+            Descubre cómo usas tu tiempo y organiza tu semana en cuatro pasos.
           </p>
         </div>
 
@@ -272,7 +268,6 @@
         </aside>
       </section>
 
-      <!-- Debajo, las cuatro actividades del recorrido. -->
       <section class="card inicio-organiza" aria-labelledby="titulo-organiza">
         <h2 id="titulo-organiza">Organiza tu semana</h2>
 
@@ -315,12 +310,12 @@
                   <input type="checkbox" id="confirmar-encuesta">
                   Ya respondí la encuesta
                 </label>
-
-                <a class="enlace-paso" id="ver-resultados"
-                  href="perfil.html#mi-estilo" hidden>
-                  Ver mis resultados
-                </a>
               </div>
+
+              <a class="enlace-paso" id="ver-resultados"
+                href="perfil.html#mi-estilo" hidden>
+                Ver mis resultados
+              </a>
             </div>
           </li>
 
@@ -411,9 +406,26 @@
         );
 
         const actual = completados.indexOf(false);
+        const terminado = actual === -1;
+
+        document.getElementById("titulo-inicio").textContent = terminado
+          ? "¡Qué gusto verte, Pantera!"
+          : "¡Bienvenido, Pantera!";
+
+        document.getElementById("resumen-inicio").textContent = terminado
+          ? "Actualiza tus horas, revisa tus prioridades o consulta tu calendario."
+          : "Descubre cómo usas tu tiempo y organiza tu semana en cuatro pasos.";
+
+        document.getElementById("titulo-organiza").textContent = terminado
+          ? "Mi semana"
+          : "Organiza tu semana";
+
+        document.querySelector(".ruta-pantonio").hidden = terminado;
+        document.querySelector(".tarjetas-recorrido")
+          .classList.toggle("semana-completa", terminado);
 
         pasos.forEach((paso, indice) => {
-          const habilitado = actual === -1 || indice <= actual;
+          const habilitado = terminado || indice <= actual;
           const esActual = indice === actual;
 
           tarjetas[indice].dataset.bloqueada = String(!habilitado);
@@ -444,7 +456,8 @@
           ? "Recuerda registrar tus horas cada día. Elige el día que quieras actualizar."
           : "Revisa cuántas horas dedicas a tus actividades diarias.";
 
-        bloqueConfirmacion.hidden = !(usoCompleto && (encuestaAbierta || encuestaConfirmada));
+        entrarEncuesta.hidden = usoCompleto && encuestaConfirmada;
+        bloqueConfirmacion.hidden = !(usoCompleto && encuestaAbierta && !encuestaConfirmada);
         confirmar.checked = encuestaConfirmada;
         confirmar.disabled = encuestaConfirmada;
         resultados.hidden = !(usoCompleto && encuestaConfirmada);
@@ -457,9 +470,9 @@
           descripcion.textContent = "Completa Uso del tiempo para descubrir tu estilo de organización.";
         }
 
-        if (actual === -1) {
+        if (terminado) {
           imagen.src = "./pantonios/pantonio-completado.png";
-          mensaje.textContent = "¡Bien hecho, Pantera! Completaste el recorrido.";
+          mensaje.textContent = "Elige una actividad pendiente y hazle un espacio en tu calendario.";
         } else {
           imagen.src = "./pantonios/" + pasos[actual].imagen;
           mensaje.textContent = pasos[actual].mensaje;

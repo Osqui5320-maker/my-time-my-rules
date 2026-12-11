@@ -97,10 +97,7 @@
       <!-- Resultado de la encuesta -->
       <section class="card" id="mi-estilo" aria-labelledby="titulo-estilo">
         <h2 id="titulo-estilo">Mi estilo de organización</h2>
-
-        <a class="btn" id="volver-desde-encuesta" href="index.html">
-          ← Volver al inicio
-        </a>
+        <a class="btn" href="index.html">← Volver al inicio</a>
 
         <iframe id="resultado-estilo"
           title="Resultado de mi estilo de organización"
@@ -118,42 +115,8 @@
         <h2 id="titulo-uso-del-tiempo">Uso del tiempo</h2>
 
         <p class="instruccion-tiempo" id="instruccion-uso-tiempo">
-          Elige un día y registra cuántas horas le dedicaste a cada actividad.
+          En la siguiente tabla asigna las horas que le dedicas a cada actividad en un día.
         </p>
-
-        <aside class="consejo-prioridades" id="reflexion-registro-horas"
-          aria-labelledby="titulo-reflexion-horas">
-          <div class="pantonio-recomendacion">
-            <img src="./pantonios/pantonio-recomienda.png" alt="">
-
-            <div class="pantonio-globo-dialogo" id="globo-uso-tiempo">
-              <h3 id="titulo-reflexion-horas" tabindex="-1">
-                Pantonio te recomienda
-              </h3>
-
-              <p id="guia-horas-mensaje" aria-live="polite">
-                ¡Hola, Pantera! Vamos a ver cómo distribuyes tus 24 horas.
-              </p>
-
-              <button type="button" class="btn" id="guia-horas-avanzar">
-                Empezar paso a paso →
-              </button>
-
-              <div id="reflexion-final-horas" hidden>
-                <p>
-                  ¡Listo, Pantera! Ya registraste tus horas. Dale un vistazo a tu tabla.
-                  <strong>¿Hubo alguna actividad a la que le dedicaste más tiempo del que pensabas?</strong>
-                </p>
-                <p>
-                  Descansar, divertirte y pasar tiempo con tus amigos también cuenta.
-                  Con tus metas en mente,
-                  <strong>¿qué te gustaría seguir haciendo y qué cambiarías mañana?</strong>
-                </p>
-                <p>Mañana vuelve a registrar tus horas y compara los dos días.</p>
-              </div>
-            </div>
-          </div>
-        </aside>
 
         <label for="dia-uso-tiempo">Día de la semana</label>
         <select id="dia-uso-tiempo">
@@ -235,6 +198,48 @@
           </tfoot>
         </table>
 
+        <!-- El globo de Uso del tiempo va debajo de los totales. -->
+        <aside class="consejo-prioridades" id="reflexion-registro-horas"
+          aria-labelledby="titulo-reflexion-horas">
+          <div class="pantonio-recomendacion">
+            <img src="./pantonios/pantonio-recomienda.png" alt="">
+
+            <div class="pantonio-globo-dialogo">
+              <h3 id="titulo-reflexion-horas" tabindex="-1">
+                Pantonio te recomienda
+              </h3>
+
+              <p id="guia-horas-mensaje" aria-live="polite">
+                ¡Hola, Pantera! Vamos a ver cómo distribuyes tus 24 horas.
+              </p>
+
+              <button type="button" class="btn" id="guia-horas-avanzar">
+                Empezar paso a paso →
+              </button>
+
+              <p class="reflexion-final" hidden>
+                Ya que anotaste tus horas, mira cómo quedó tu día.
+                <strong>¿Hay alguna actividad que te tomó más tiempo del que pensabas?</strong>
+              </p>
+
+              <p class="reflexion-final" hidden>
+                Descansar, divertirte y pasar tiempo con tus amigos también cuenta.
+                Con tus metas en mente,
+                <strong>¿qué te gustaría seguir haciendo y qué cambiarías mañana?</strong>
+              </p>
+
+              <p class="reflexion-final" hidden>
+                Elige una actividad que tengas pendiente, como estudiar para el examen
+                de mañana. Piensa en dos cosas:
+                <strong>¿qué tan importante es para ti?</strong> y
+                <strong>¿qué tan pronto necesitas hacerla?</strong>
+                En <strong>Prioridades y revisión semanal</strong>, anótala y ubícala
+                en la matriz según tus respuestas.
+              </p>
+            </div>
+          </div>
+        </aside>
+
         <p id="aviso-horas" role="status"></p>
 
         <div class="acciones-registro-horas">
@@ -242,6 +247,7 @@
             aria-controls="reflexion-registro-horas" disabled>
             Terminar registro
           </button>
+
           <a class="volver-ejercicios" href="index.html">← Volver al inicio</a>
         </div>
       </section>
@@ -258,10 +264,12 @@
 
             <div class="pantonio-globo-dialogo">
               <h3 id="titulo-consejo-prioridades">Pantonio te recomienda</h3>
+
               <p>
                 Ya que anotaste tus horas, mira cómo quedó tu día.
                 ¿Hay alguna actividad que te tomó más tiempo del que pensabas?
               </p>
+
               <p>
                 Elige una actividad que tengas pendiente.
                 Puede ser estudiar para el examen de mañana.
@@ -372,7 +380,8 @@
 
     function actualizarModoPerfil() {
       const completo = recorridoCompleto();
-      document.getElementById("volver-desde-encuesta").hidden = completo;
+
+      document.querySelector("#mi-estilo a.btn").hidden = completo;
 
       document.querySelectorAll(".perfil .volver-ejercicios").forEach(enlace => {
         enlace.hidden = completo;
@@ -380,11 +389,12 @@
 
       const botonHoras = document.getElementById("terminar-registro-horas");
       botonHoras.textContent = completo ? "Guardar cambios del día" : "Terminar registro";
-      if (completo) botonHoras.hidden = false;
 
       document.getElementById("completar-prioridades").textContent = completo
         ? "Guardar cambios en la matriz"
         : "Completar matriz y volver al inicio";
+
+      if (completo) botonHoras.hidden = false;
     }
 
     actualizarModoPerfil();
@@ -399,18 +409,14 @@
       const seccion = porId("uso-del-tiempo");
       const campos = Array.from(seccion.querySelectorAll("tbody input"));
       const selector = porId("dia-uso-tiempo");
-      const botonGuardar = porId("terminar-registro-horas");
-      const consejo = porId("reflexion-registro-horas");
+      const boton = porId("terminar-registro-horas");
+      const globo = porId("reflexion-registro-horas");
       const titulo = porId("titulo-reflexion-horas");
       const mensaje = porId("guia-horas-mensaje");
       const avanzar = porId("guia-horas-avanzar");
-      const reflexionFinal = porId("reflexion-final-horas");
+      const finales = globo.querySelectorAll(".reflexion-final");
       const aviso = porId("aviso-horas");
-      const totalHoras = porId("total-horas");
-      const saldoHoras = porId("saldo-horas");
-      const etiquetaSaldo = porId("etiqueta-saldo-horas");
-
-      const claveRegistro = "horario-claro-uso-del-tiempo";
+      const clave = "horario-claro-uso-del-tiempo";
       const formato = new Intl.NumberFormat("es-MX", {
         maximumFractionDigits: 2
       });
@@ -421,18 +427,21 @@
         return selector.selectedOptions[0].textContent.toLowerCase();
       }
 
-      function mostrarPaso(nuevoPaso, texto, accion = "") {
+      function indicar(nuevoPaso, texto, accion = "") {
         paso = nuevoPaso;
-        consejo.hidden = false;
-        reflexionFinal.hidden = true;
         mensaje.hidden = false;
         mensaje.textContent = texto;
         avanzar.textContent = accion;
         avanzar.hidden = !accion;
+
+        // Al guardar se ven juntos el recordatorio y los consejos.
+        finales.forEach(parrafo => {
+          parrafo.hidden = nuevoPaso !== "fin";
+        });
       }
 
-      function mostrarInstruccionRegistro() {
-        mostrarPaso(
+      function indicarRegistro() {
+        indicar(
           "registro",
           `Piensa en el ${nombreDia()}. Escribe las horas que dedicaste a cada actividad. ` +
           "Si dormiste 8 horas, escribe 8 en Sueño. Puedes dejar vacías las actividades que no hiciste.",
@@ -441,45 +450,50 @@
       }
 
       function leerRegistro() {
-        return JSON.parse(localStorage.getItem(claveRegistro) || "{}");
+        return JSON.parse(localStorage.getItem(clave) || "{}");
       }
 
       function guardarDia() {
         const registro = leerRegistro();
         registro[selector.value] = campos.map(campo => campo.value);
-        localStorage.setItem(claveRegistro, JSON.stringify(registro));
+        localStorage.setItem(clave, JSON.stringify(registro));
       }
 
-      function actualizarTotales() {
-        const camposValidos = campos.every(campo => campo.validity.valid);
+      function actualizar() {
+        const validos = campos.every(campo => campo.validity.valid);
         const suma = campos.reduce((total, campo) => {
           return total + (campo.valueAsNumber || 0);
         }, 0);
         const total = Math.round(suma * 1000000) / 1000000;
 
-        totalHoras.textContent = camposValidos ? formato.format(total) + " h" : "—";
-        saldoHoras.textContent = camposValidos
+        porId("total-horas").textContent = validos
+          ? formato.format(total) + " h"
+          : "—";
+
+        porId("saldo-horas").textContent = validos
           ? formato.format(Math.abs(24 - total)) + " h"
           : "—";
-        etiquetaSaldo.textContent = total > 24
+
+        porId("etiqueta-saldo-horas").textContent = total > 24
           ? "Horas por encima de 24"
           : "Horas sin registrar";
 
         aviso.textContent = "";
-        if (!camposValidos) {
+        if (!validos) {
           aviso.textContent = "Ingresa entre 0 y 24 horas en cada actividad.";
         } else if (total > 24) {
           aviso.textContent = "¡Ups, Pantera! El día tiene 24 horas. Revisa tus actividades.";
         }
 
-        botonGuardar.disabled = !camposValidos || total <= 0 || total > 24;
-        return camposValidos;
+        boton.hidden = false;
+        boton.disabled = !validos || total <= 0 || total > 24;
+        return validos;
       }
 
       function cargarDia() {
         let horas = leerRegistro()[selector.value] || [];
 
-        // Recupera los datos de la tabla anterior que repetía Deportes y Varios.
+        // Recupera los registros de la tabla anterior con 13 filas.
         if (horas.length === 13) {
           function unirHoras(primera, segunda) {
             if (primera === "" && segunda === "") return "";
@@ -498,95 +512,83 @@
           campo.value = horas[indice] ?? "";
         });
 
-        actualizarTotales();
+        actualizar();
       }
 
-      function terminarRegistro() {
-        actualizarTotales();
-        if (botonGuardar.disabled) return;
-
-        guardarDia();
-        aviso.textContent = "";
-        consejo.hidden = false;
-
-        if (recorridoCompleto()) {
-          mostrarPaso(
-            "fin",
-            `¡Listo, Pantera! Guardaste tus horas del ${nombreDia()}. ` +
-            "Recuerda volver mañana para registrar tu día y comparar cómo usaste tu tiempo."
-          );
-        } else {
-          localStorage.setItem("uso-del-tiempo-completo", "si");
-          paso = "fin";
-          botonGuardar.hidden = true;
-          mensaje.hidden = true;
-          avanzar.hidden = true;
-          reflexionFinal.hidden = false;
-        }
-
-        // El alumno llega al mensaje aunque haya guardado desde el pie de la tabla.
-        titulo.focus({ preventScroll: true });
-        consejo.scrollIntoView({ block: "center" });
-      }
-
-      porId("globo-uso-tiempo").addEventListener("click", () => {
+      globo.querySelector(".pantonio-globo-dialogo").addEventListener("click", () => {
         if (paso === "inicio") {
-          mostrarPaso(
+          indicar(
             "dia",
             "Elige el día de la semana que quieres registrar.",
             "Ya elegí el día →"
           );
-          selector.focus({ preventScroll: true });
+          selector.focus();
           return;
         }
 
         if (paso === "dia") {
-          mostrarInstruccionRegistro();
-          campos[0].focus({ preventScroll: true });
+          indicarRegistro();
+          campos[0].focus();
           return;
         }
 
         if (paso === "registro") {
-          actualizarTotales();
+          actualizar();
 
-          if (botonGuardar.disabled) {
+          if (boton.disabled) {
             mensaje.textContent = aviso.textContent ||
               "Anota primero cuánto tiempo dedicaste a una actividad de tu día.";
             return;
           }
 
-          mostrarPaso(
+          indicar(
             "revisar",
-            `Registraste ${totalHoras.textContent} del ${nombreDia()}. ` +
-            `Te quedan ${saldoHoras.textContent} por asignar. Puedes ajustar la tabla o guardar tu registro.`,
-            botonGuardar.textContent.trim()
+            `Registraste ${porId("total-horas").textContent} del ${nombreDia()}. ` +
+            `Te quedan ${porId("saldo-horas").textContent} por asignar. ` +
+            "Puedes ajustar la tabla o guardar tu registro.",
+            boton.textContent.trim()
           );
           return;
         }
 
-        if (paso === "revisar") terminarRegistro();
+        if (paso === "revisar") boton.click();
       });
 
       campos.forEach(campo => {
         campo.addEventListener("input", () => {
-          botonGuardar.hidden = false;
-          if (actualizarTotales()) guardarDia();
-
-          if (paso === "revisar" || paso === "fin") {
-            mostrarInstruccionRegistro();
-          }
+          if (actualizar()) guardarDia();
+          if (paso === "revisar" || paso === "fin") indicarRegistro();
         });
 
         campo.addEventListener("change", () => campo.reportValidity());
       });
 
       selector.addEventListener("change", () => {
-        botonGuardar.hidden = false;
         cargarDia();
-        if (paso !== "inicio" && paso !== "dia") mostrarInstruccionRegistro();
+        if (paso !== "inicio" && paso !== "dia") indicarRegistro();
       });
 
-      botonGuardar.addEventListener("click", terminarRegistro);
+      boton.addEventListener("click", () => {
+        actualizar();
+        if (boton.disabled) return;
+
+        guardarDia();
+
+        if (!recorridoCompleto()) {
+          localStorage.setItem("uso-del-tiempo-completo", "si");
+          boton.hidden = true;
+        }
+
+        indicar(
+          "fin",
+          `¡Listo, Pantera! Guardaste tus horas del ${nombreDia()}. ` +
+          "Vuelve mañana para comparar cómo cambió tu día."
+        );
+
+        titulo.focus({ preventScroll: true });
+        globo.scrollIntoView({ block: "center" });
+      });
+
       window.addEventListener("pageshow", cargarDia);
       cargarDia();
     })();
@@ -595,25 +597,23 @@
   <script src="prioridades.js?v=2"></script>
 
   <script>
-    (() => {
-      const boton = document.getElementById("completar-prioridades");
-      const aviso = document.getElementById("aviso-prioridades");
+    const botonMatriz = document.getElementById("completar-prioridades");
+    const avisoMatriz = document.getElementById("aviso-prioridades");
 
-      boton.addEventListener("click", () => {
-        if (recorridoCompleto()) {
-          aviso.textContent = "Tus cambios en la matriz están guardados.";
-          return;
-        }
+    botonMatriz.addEventListener("click", () => {
+      if (recorridoCompleto()) {
+        avisoMatriz.textContent = "Tus cambios en la matriz están guardados.";
+        return;
+      }
 
-        if (!document.querySelector("#lista-prioridades > li")) {
-          aviso.textContent = "Agrega al menos una prioridad para continuar.";
-          return;
-        }
+      if (!document.querySelector("#lista-prioridades > li")) {
+        avisoMatriz.textContent = "Agrega al menos una prioridad para continuar.";
+        return;
+      }
 
-        localStorage.setItem("prioridades-completo", "si");
-        window.location.href = "index.html";
-      });
-    })();
+      localStorage.setItem("prioridades-completo", "si");
+      window.location.href = "index.html";
+    });
   </script>
 
   <script src="navegacion.js"></script>

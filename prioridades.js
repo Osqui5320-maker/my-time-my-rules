@@ -323,13 +323,10 @@
   
   avanzar.type = "button";
   avanzar.classList.add("btn");
-  avanzar.style.backgroundColor = "#142b52";
-  avanzar.style.color = "#ffffff";
   avanzar.textContent = "Empezar paso a paso →";
   dialogo.append(mensaje, avanzar);
-
   const introduccion = Array.from(dialogo.querySelectorAll("p"))
-    .filter(parrafo => parrafo !== mensaje);
+  .filter(parrafo => parrafo !== mensaje);
 
   let paso = "inicio";
   let prioridadGuiada = "";

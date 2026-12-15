@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Perfil | My time, My rules</title>
-
   <link rel="stylesheet" href="estilos.css">
 
   <style>
@@ -62,13 +62,67 @@
       gap: 12px;
       margin-top: 16px;
     }
+
+    .pagina-institucional > .perfil {
+      padding-top: clamp(18px, 3vw, 36px);
+      padding-bottom: 32px;
+    }
+
+    .pagina-institucional .perfil > .actividad-cabecera {
+      margin: 0 0 16px;
+    }
+
+    .pagina-institucional .perfil > .actividad-cabecera h1 {
+      margin: 0;
+      color: #850024;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+    }
+
+    .pagina-institucional .perfil > .card {
+      min-width: 0;
+      margin-bottom: 16px;
+      padding: clamp(14px, 2.5vw, 22px);
+      border: 1px solid #d4c3a5;
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .pagina-institucional .perfil > .card > h2 {
+      margin: 0 0 12px;
+      padding: 0;
+      background: transparent;
+      color: #850024;
+      font-size: 1.25rem;
+    }
+
+    .pagina-institucional .perfil > .perfil-tips {
+      background: #f6efe3;
+    }
+
+    .pagina-institucional .perfil-tips .imagen-tip {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
   </style>
 </head>
 
 <body>
-  <div class="app">
+  <div class="app pagina-institucional">
     <header class="top encabezado-con-logo">
       <div class="brand">My time, My rules</div>
+
+      <nav class="tabs" aria-label="Secciones de My time, My rules">
+        <div>
+          <a class="tab" href="index.html">Inicio</a>
+          <a class="tab" href="calendario.html">Calendario</a>
+          <a class="tab" href="agregar.html">Actividades</a>
+          <a class="tab" href="perfil.html" aria-current="page">Mi perfil</a>
+        </div>
+      </nav>
+
       <img class="logo-up" src="./Logo UP.png"
         alt="Universidad Panamericana, SMART Center, Campus Aguascalientes">
     </header>
@@ -78,7 +132,6 @@
         <h1>Mi perfil</h1>
       </div>
 
-      <!-- Resultado de la encuesta -->
       <section class="card" id="mi-estilo" aria-labelledby="titulo-estilo">
         <h2 id="titulo-estilo">Mi estilo de organización</h2>
         <a class="btn" href="index.html">← Volver al inicio</a>
@@ -94,7 +147,6 @@
         <img class="imagen-tip" src="./pequeno-tip.jpeg" alt="">
       </section>
 
-      <!-- Uso del tiempo -->
       <section class="card" id="uso-del-tiempo" aria-labelledby="titulo-uso-del-tiempo">
         <h2 id="titulo-uso-del-tiempo">Uso del tiempo</h2>
 
@@ -184,7 +236,6 @@
 
         <p id="aviso-horas" role="status"></p>
 
-        <!-- Pantonio aparece entre los totales y el botón de guardar. -->
         <aside class="consejo-prioridades" id="reflexion-registro-horas"
           aria-labelledby="titulo-reflexion-horas">
           <div class="pantonio-recomendacion">
@@ -224,7 +275,6 @@
         </div>
       </section>
 
-      <!-- Prioridades -->
       <section class="card" id="prioridades" aria-labelledby="titulo-prioridades">
         <div id="matriz">
           <h2 id="titulo-prioridades">Prioridades y revisión semanal</h2>
@@ -316,15 +366,6 @@
         <a class="volver-ejercicios" href="index.html">← Volver al inicio</a>
       </section>
     </main>
-
-    <nav class="tabs" aria-label="Secciones de My time, My rules">
-      <div>
-        <a class="tab" href="index.html">Inicio</a>
-        <a class="tab" href="calendario.html">Calendario</a>
-        <a class="tab" href="agregar.html">Actividades</a>
-        <a class="tab" href="perfil.html" aria-current="page">Mi perfil</a>
-      </div>
-    </nav>
   </div>
 
   <script>
@@ -576,4 +617,5 @@
 
   <script src="navegacion.js"></script>
 </body>
+
 </html>

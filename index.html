@@ -3,17 +3,182 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport"
-    content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Inicio | My time, My rules</title>
   <link rel="stylesheet" href="estilos.css">
 
   <style>
-    /* Tarjetas del recorrido */
+    .inicio-institucional.app {
+      display: block;
+      max-width: none;
+      padding: 0;
+    }
+
+    .inicio-institucional > .top {
+      position: static;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      padding: 12px clamp(16px, 4vw, 48px);
+      background: #fff;
+      border-bottom: 1px solid #b39158;
+    }
+
+    .inicio-institucional .top .brand {
+      color: #850024;
+    }
+
+    .inicio-institucional .top .logo-up {
+      justify-self: end;
+      max-width: min(100%, 160px);
+    }
+
+    .inicio-institucional .top .tabs {
+      position: static;
+      display: block;
+      width: auto;
+      padding: 0;
+      margin: 0;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+    }
+
+    .inicio-institucional .top .tabs > div {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 12px;
+    }
+
+    .inicio-institucional .top .tab {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 10px 8px;
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .inicio-institucional .top .tab[aria-current="page"] {
+      color: #850024;
+      border-bottom-color: #850024;
+      font-weight: 700;
+    }
+
+    .inicio-institucional > .inicio {
+      display: block;
+      box-sizing: border-box;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: clamp(18px, 3vw, 36px) clamp(14px, 4vw, 32px);
+    }
+
+    .inicio .bienvenida-pantonio {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      border-inline-start: 5px solid #850024;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #f6efe3;
+    }
+
+    .bienvenida-pantonio .inicio-portada {
+      margin: 0;
+      padding: clamp(22px, 3vw, 40px);
+      border-radius: 0;
+      text-align: left;
+      background: transparent;
+      color: #850024;
+    }
+
+    .bienvenida-pantonio h1 {
+      margin: 0;
+      max-width: 100%;
+      color: inherit;
+      font-size: clamp(2rem, 3.6vw, 3.4rem);
+      line-height: 1.05;
+    }
+
+    .bienvenida-pantonio .inicio-portada p {
+      max-width: 44ch;
+      margin: 12px 0 0;
+    }
+
+    .pantonio-acompanante {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: clamp(16px, 2vw, 26px);
+      border: 0;
+    }
+
+    .pantonio-acompanante img {
+      width: clamp(78px, 9vw, 130px);
+      max-height: 175px;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+
+    .pantonio-acompanante .pantonio-globo {
+      max-width: 26ch;
+      min-width: 0;
+      background: var(--surface);
+    }
+
+    .pantonio-globo strong {
+      color: var(--accent);
+    }
+
+    .inicio-institucional .inicio-organiza {
+      margin: 22px 0 0;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+    }
+
+    .inicio-institucional #titulo-organiza {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      color: #850024;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+    }
+
+    .ruta-pantonio {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 10px;
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .ruta-pantonio li + li::before {
+      content: "→";
+      margin-right: 8px;
+    }
+
+    .ruta-pantonio li[aria-current="step"] {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .ruta-pantonio .paso-completo::after {
+      content: " ✓";
+    }
+
     .inicio .tarjetas-recorrido {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      align-items: start;
+      align-items: stretch;
       gap: 12px;
       margin: 16px 0 0;
       padding: 0;
@@ -35,14 +200,14 @@
       gap: 8px;
       min-width: 0;
       padding: 15px;
-      border: 1px solid var(--line);
+      border: 1px solid #d4c3a5;
       border-radius: 10px;
       background: var(--surface);
       color: var(--ink);
     }
 
     .tarjeta-paso[aria-current="step"] {
-      border-color: var(--accent);
+      border-color: #850024;
       box-shadow: inset 0 3px 0 var(--accent);
     }
 
@@ -66,20 +231,40 @@
       line-height: 1.45;
     }
 
+    .icono-paso {
+      display: block;
+      width: 38px;
+      height: 38px;
+      padding: 8px;
+      border-radius: 9px;
+      background: #f6efe3;
+      color: #805b20;
+    }
+
     .acciones-paso {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px 12px;
-      margin-top: 0;
-      padding-top: 2px;
+      margin-top: auto;
+      padding-top: 8px;
     }
 
     .acciones-paso .enlace-paso {
-      color: var(--nav);
       font-size: 0.88rem;
       font-weight: 600;
-      text-underline-offset: 3px;
+    }
+
+    .inicio-institucional .acciones-paso .enlace-paso[href] {
+      padding: 8px 10px;
+      border: 1px solid #850024;
+      border-radius: 8px;
+      color: #850024;
+      text-decoration: none;
+    }
+
+    .inicio-institucional .acciones-paso .enlace-paso[href]:hover {
+      background: #f8ebef;
     }
 
     .acciones-paso .enlace-paso[aria-disabled="true"] {
@@ -112,103 +297,29 @@
       accent-color: var(--ink);
     }
 
-    #ver-resultados[hidden],
+    .ruta-pantonio[hidden],
     .acciones-paso [hidden] {
       display: none;
-    }
-
-    /* Avance durante el primer recorrido */
-    .ruta-pantonio {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px 10px;
-      margin: 8px 0 0;
-      padding: 0;
-      list-style: none;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .ruta-pantonio li + li::before {
-      content: "→";
-      margin-right: 8px;
-    }
-
-    .ruta-pantonio li[aria-current="step"] {
-      color: var(--ink);
-      font-weight: 700;
-    }
-
-    .ruta-pantonio .paso-completo::after {
-      content: " ✓";
-    }
-
-    /* Bienvenida */
-    .inicio .bienvenida-pantonio {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-      align-items: center;
-      gap: clamp(16px, 3vw, 32px);
-      padding: clamp(16px, 2.5vw, 28px);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: var(--tint);
-      color: var(--ink);
-    }
-
-    .bienvenida-pantonio .inicio-portada {
-      min-width: 0;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      box-shadow: none;
-      text-align: left;
-    }
-
-    .bienvenida-pantonio h1 {
-      font-size: clamp(1.9rem, 3vw, 2.8rem);
-      line-height: 1.1;
-    }
-
-    .bienvenida-pantonio .inicio-portada p:last-child {
-      margin-bottom: 0;
-    }
-
-    .pantonio-acompanante {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-width: 0;
-      padding-left: clamp(15px, 2vw, 28px);
-      border-left: 1px solid var(--smart-dorado);
-    }
-
-    .pantonio-acompanante img {
-      display: block;
-      flex: 0 0 auto;
-      width: clamp(95px, 9vw, 140px);
-      height: clamp(104px, 10vw, 142px);
-      object-fit: contain;
-    }
-
-    .pantonio-acompanante .pantonio-globo {
-      position: relative;
-      flex: 1;
-      min-width: 0;
-      padding: 15px 17px;
-      border-radius: 15px;
-      background: var(--surface);
-    }
-
-    .pantonio-globo p {
-      margin: 5px 0 0;
-      line-height: 1.45;
     }
 
     @media (max-width: 1050px) {
       .inicio .tarjetas-recorrido {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .inicio-institucional > .top {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+
+      .inicio-institucional .top .tabs {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+
+      .inicio-institucional .top .logo-up {
+        max-width: 112px;
       }
 
       .inicio .bienvenida-pantonio {
@@ -216,9 +327,17 @@
       }
 
       .pantonio-acompanante {
-        padding: 16px 0 0;
-        border-left: 0;
-        border-top: 1px solid var(--smart-dorado);
+        justify-content: flex-start;
+        padding-top: 0;
+      }
+
+      .pantonio-acompanante img {
+        width: 72px;
+        max-height: 100px;
+      }
+
+      .pantonio-acompanante .pantonio-globo {
+        max-width: 36ch;
       }
     }
 
@@ -226,23 +345,24 @@
       .inicio .tarjetas-recorrido {
         grid-template-columns: 1fr;
       }
-
-      .pantonio-acompanante {
-        gap: 10px;
-      }
-
-      .pantonio-acompanante img {
-        width: 82px;
-        height: 100px;
-      }
     }
   </style>
 </head>
 
 <body>
-  <div class="app">
+  <div class="app inicio-institucional">
     <header class="top encabezado-con-logo">
       <div class="brand">My time, My rules</div>
+
+      <nav class="tabs" aria-label="Secciones de My time, My rules">
+        <div>
+          <a class="tab" href="index.html" aria-current="page">Inicio</a>
+          <a class="tab" href="calendario.html">Calendario</a>
+          <a class="tab" href="agregar.html">Actividades</a>
+          <a class="tab" href="perfil.html">Mi perfil</a>
+        </div>
+      </nav>
+
       <img class="logo-up" src="./Logo UP.png"
         alt="Universidad Panamericana, SMART Center, Campus Aguascalientes">
     </header>
@@ -280,28 +400,38 @@
 
         <ol class="tarjetas-recorrido" aria-label="Actividades del recorrido">
           <li class="tarjeta-paso" aria-current="step">
+            <svg class="icono-paso" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v5h4"></path>
+            </svg>
+
             <h3>Uso del tiempo</h3>
             <p id="descripcion-uso-tiempo">
               Revisa cuántas horas dedicas a tus actividades diarias.
             </p>
 
             <div class="acciones-paso">
-              <a class="enlace-paso" id="paso-uso-del-tiempo"
-                href="perfil.html#uso-del-tiempo">
+              <a class="enlace-paso" id="paso-uso-del-tiempo" href="perfil.html#uso-del-tiempo">
                 Registrar mis horas
               </a>
             </div>
           </li>
 
           <li class="tarjeta-paso" data-bloqueada="true">
+            <svg class="icono-paso" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 19v-5m7 5V9m7 10V5"></path>
+            </svg>
+
             <h3>Encuesta</h3>
             <p id="descripcion-encuesta">
               Completa Uso del tiempo para descubrir tu estilo de organización.
             </p>
 
             <div class="acciones-paso">
-              <a class="enlace-paso" id="entrar-encuesta"
-                target="_blank" rel="noopener" aria-disabled="true">
+              <a class="enlace-paso" id="entrar-encuesta" target="_blank"
+                rel="noopener" aria-disabled="true">
                 Entrar a la encuesta
               </a>
 
@@ -312,14 +442,21 @@
                 </label>
               </div>
 
-              <a class="enlace-paso" id="ver-resultados"
-                href="perfil.html#mi-estilo" hidden>
+              <a class="enlace-paso" id="ver-resultados" href="perfil.html#mi-estilo" hidden>
                 Ver mis resultados
               </a>
             </div>
           </li>
 
           <li class="tarjeta-paso" data-bloqueada="true">
+            <svg class="icono-paso" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="4" width="6" height="6" rx="1"></rect>
+              <rect x="14" y="4" width="6" height="6" rx="1"></rect>
+              <rect x="4" y="14" width="6" height="6" rx="1"></rect>
+              <rect x="14" y="14" width="6" height="6" rx="1"></rect>
+            </svg>
+
             <h3>Matriz</h3>
             <p>Ordena tus actividades según su importancia y urgencia.</p>
 
@@ -331,6 +468,12 @@
           </li>
 
           <li class="tarjeta-paso" data-bloqueada="true">
+            <svg class="icono-paso" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="6" width="16" height="14" rx="2"></rect>
+              <path d="M4 11h16M8 4v4m8-4v4"></path>
+            </svg>
+
             <h3>Calendario</h3>
             <p>Elige cuándo harás tus actividades académicas y personales.</p>
 
@@ -343,15 +486,6 @@
         </ol>
       </section>
     </main>
-
-    <nav class="tabs" aria-label="Secciones de My time, My rules">
-      <div>
-        <a class="tab" href="index.html" aria-current="page">Inicio</a>
-        <a class="tab" href="calendario.html">Calendario</a>
-        <a class="tab" href="agregar.html">Actividades</a>
-        <a class="tab" href="perfil.html">Mi perfil</a>
-      </div>
-    </nav>
   </div>
 
   <script>
@@ -421,8 +555,7 @@
           : "Organiza tu semana";
 
         document.querySelector(".ruta-pantonio").hidden = terminado;
-        document.querySelector(".tarjetas-recorrido")
-          .classList.toggle("semana-completa", terminado);
+        document.querySelector(".tarjetas-recorrido").classList.toggle("semana-completa", terminado);
 
         pasos.forEach((paso, indice) => {
           const habilitado = terminado || indice <= actual;
@@ -461,6 +594,9 @@
         confirmar.checked = encuestaConfirmada;
         confirmar.disabled = encuestaConfirmada;
         resultados.hidden = !(usoCompleto && encuestaConfirmada);
+
+        descripcion.closest(".tarjeta-paso").querySelector("h3").textContent =
+          encuestaConfirmada ? "Mis resultados" : "Encuesta";
 
         if (usoCompleto && encuestaConfirmada) {
           descripcion.textContent = "Consulta tu estilo de organización y tu siguiente paso.";

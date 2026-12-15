@@ -9,12 +9,96 @@
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="estilos.css">
+
+  <style>
+    .pagina-institucional > .calendario {
+      padding-top: clamp(18px, 3vw, 36px);
+    }
+
+    .pagina-institucional .calendario > h1 {
+      margin: 0 0 4px;
+      color: #850024;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+    }
+
+    .pagina-institucional .calendario > .card {
+      min-width: 0;
+      padding: clamp(14px, 2.5vw, 22px);
+      border: 1px solid #d4c3a5;
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .calendario .cabecera-mes {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      margin-bottom: 14px;
+    }
+
+    .pagina-institucional #mes-calendario,
+    .pagina-institucional #titulo-actividades,
+    .pagina-institucional #titulo-horario-semanal {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      color: #850024;
+      font-size: 1.25rem;
+    }
+
+    .calendario .controles-mes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .calendario .controles-mes button {
+      min-height: 40px;
+      padding: 8px 12px;
+      border: 1px solid #d4c3a5;
+      border-radius: 8px;
+      background: #fff;
+      color: #850024;
+      font: inherit;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+
+    .calendario .controles-mes button:hover {
+      background: #f6efe3;
+    }
+
+    .pagina-institucional #agregar-actividad-del-dia {
+      margin: 12px 0;
+    }
+
+    .pagina-institucional #completar-horario {
+      margin-top: 16px;
+    }
+
+    .pagina-institucional #detalle-semana:empty {
+      display: none;
+    }
+  </style>
 </head>
 
 <body>
-  <div class="app">
+  <div class="app pagina-institucional">
     <header class="top encabezado-con-logo">
       <div class="brand">My time, My rules</div>
+
+      <nav class="tabs" aria-label="Secciones de My time, My rules">
+        <div>
+          <a class="tab" href="index.html">Inicio</a>
+          <a class="tab" href="calendario.html" aria-current="page">Calendario</a>
+          <a class="tab" href="agregar.html">Actividades</a>
+          <a class="tab" href="perfil.html">Mi perfil</a>
+        </div>
+      </nav>
+
       <img class="logo-up" src="./Logo UP.png"
         alt="Universidad Panamericana, SMART Center, Campus Aguascalientes">
     </header>
@@ -23,10 +107,14 @@
       <h1>Calendario</h1>
 
       <section class="card" aria-labelledby="mes-calendario">
-        <h2 id="mes-calendario">Calendario mensual</h2>
+        <div class="cabecera-mes">
+          <h2 id="mes-calendario">Calendario mensual</h2>
 
-        <button id="mes-anterior" type="button">Mes anterior</button>
-        <button id="mes-siguiente" type="button">Mes siguiente</button>
+          <div class="controles-mes">
+            <button id="mes-anterior" type="button">Mes anterior</button>
+            <button id="mes-siguiente" type="button">Mes siguiente</button>
+          </div>
+        </div>
 
         <table class="calendario-mes" aria-labelledby="mes-calendario">
           <thead>
@@ -95,15 +183,6 @@
         </button>
       </section>
     </main>
-
-    <nav class="tabs" aria-label="Secciones de My time, My rules">
-      <div>
-        <a class="tab" href="index.html">Inicio</a>
-        <a class="tab" href="calendario.html" aria-current="page">Calendario</a>
-        <a class="tab" href="agregar.html">Actividades</a>
-        <a class="tab" href="perfil.html">Mi perfil</a>
-      </div>
-    </nav>
   </div>
 
   <script src="actividades.js"></script>
@@ -123,6 +202,7 @@
       window.location.href = "index.html";
     });
   </script>
+
   <script src="navegacion.js"></script>
 </body>
 

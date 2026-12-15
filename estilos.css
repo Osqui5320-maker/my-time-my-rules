@@ -1338,8 +1338,10 @@ body .app:is(.pagina-institucional, .inicio-institucional) .top .tab:focus-visib
   font-size: 1.25rem;
 }
 
-.pagina-institucional .perfil #avanzar-guia-prioridades {
+.pagina-institucional .perfil #guia-horas-avanzar.btn,
+.pagina-institucional .perfil #avanzar-guia-prioridades.btn {
   background: var(--accent);
+  border-color: var(--accent);
   color: var(--accent-ink);
 }
 

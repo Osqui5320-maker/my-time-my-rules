@@ -1234,7 +1234,7 @@ body:has(.app:is(.pagina-institucional, .inicio-institucional)) {
   padding: 0;
 }
 
-.pagina-institucional > .top {
+body .app:is(.pagina-institucional, .inicio-institucional) > .top {
   position: static;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -1245,16 +1245,16 @@ body:has(.app:is(.pagina-institucional, .inicio-institucional)) {
   border-bottom: 1px solid var(--smart-dorado);
 }
 
-.pagina-institucional .top .brand {
+body .app:is(.pagina-institucional, .inicio-institucional) .top .brand {
   color: var(--accent);
 }
 
-.pagina-institucional .top .logo-up {
+body .app:is(.pagina-institucional, .inicio-institucional) .top .logo-up {
   justify-self: end;
   max-width: min(100%, 160px);
 }
 
-.pagina-institucional .top .tabs {
+body .app:is(.pagina-institucional, .inicio-institucional) .top .tabs {
   position: static;
   width: auto;
   margin: 0;
@@ -1264,7 +1264,7 @@ body:has(.app:is(.pagina-institucional, .inicio-institucional)) {
   box-shadow: none;
 }
 
-.pagina-institucional .top .tabs > div {
+body .app:is(.pagina-institucional, .inicio-institucional) .top .tabs > div {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -1272,7 +1272,7 @@ body:has(.app:is(.pagina-institucional, .inicio-institucional)) {
   max-width: none;
 }
 
-.pagina-institucional .top .tab {
+body .app:is(.pagina-institucional, .inicio-institucional) .top .tab {
   display: flex;
   justify-content: center;
   min-height: 44px;
@@ -1287,13 +1287,13 @@ body:has(.app:is(.pagina-institucional, .inicio-institucional)) {
   text-decoration: none;
 }
 
-.pagina-institucional .top .tab[aria-current="page"] {
+body .app:is(.pagina-institucional, .inicio-institucional) .top .tab[aria-current="page"] {
   color: var(--accent);
   border-bottom-color: var(--accent);
   font-weight: 700;
 }
 
-.pagina-institucional .top .tab:focus-visible {
+body .app:is(.pagina-institucional, .inicio-institucional) .top .tab:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -1306,21 +1306,45 @@ body:has(.app:is(.pagina-institucional, .inicio-institucional)) {
 }
 
 @media (max-width: 760px) {
-  .pagina-institucional > .top {
+  body .app:is(.pagina-institucional, .inicio-institucional) > .top {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 8px 12px;
   }
 
-  .pagina-institucional .top .tabs {
+  body .app:is(.pagina-institucional, .inicio-institucional) .top .tabs {
     grid-column: 1 / -1;
     grid-row: 2;
   }
 
-  .pagina-institucional .top .logo-up {
+  body .app:is(.pagina-institucional, .inicio-institucional) .top .logo-up {
     max-width: 112px;
   }
 
-  .pagina-institucional .top .tabs > div {
+  body .app:is(.pagina-institucional, .inicio-institucional) .top .tabs > div {
     gap: 4px;
+  }
+}
+
+/* Ajustes de Mi perfil */
+.pagina-institucional .perfil #resultado-estilo {
+  height: 12.5rem;
+}
+
+.pagina-institucional .perfil #titulo-prioridades {
+  margin: 0 0 12px;
+  padding: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 1.25rem;
+}
+
+.pagina-institucional .perfil #avanzar-guia-prioridades {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+@media (max-width: 760px) {
+  .pagina-institucional .perfil #resultado-estilo {
+    height: 18rem;
   }
 }

@@ -9,12 +9,128 @@
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="estilos.css">
+
+  <style>
+    .pagina-institucional > .nueva-actividad {
+      max-width: 860px;
+      padding-top: clamp(18px, 3vw, 36px);
+      padding-bottom: 32px;
+    }
+
+    .nueva-actividad .actividad-cabecera {
+      margin: 0 0 16px;
+    }
+
+    .nueva-actividad .actividad-cabecera h1 {
+      margin: 0;
+      color: #850024;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+    }
+
+    .nueva-actividad #form-actividad {
+      display: grid;
+      min-width: 0;
+      gap: 18px;
+      padding: clamp(16px, 3vw, 28px);
+      border: 1px solid #d4c3a5;
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .nueva-actividad .campo-actividad {
+      display: grid;
+      min-width: 0;
+      gap: 6px;
+    }
+
+    .nueva-actividad .campo-actividad > label,
+    .nueva-actividad .actividad-tipos legend {
+      color: #2b2325;
+      font-weight: 600;
+    }
+
+    .nueva-actividad .campo-actividad > input,
+    .nueva-actividad .campo-actividad > textarea {
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      margin: 0;
+      padding: 9px 12px;
+      border: 1px solid #cfc6b9;
+      border-radius: 8px;
+      background: #fff;
+      color: #2b2325;
+      font: inherit;
+    }
+
+    .nueva-actividad .campo-actividad > textarea {
+      resize: vertical;
+    }
+
+    .nueva-actividad .fila-actividad {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .nueva-actividad .actividad-tipos {
+      min-width: 0;
+      margin: 0;
+    }
+
+    .nueva-actividad .actividad-guardar {
+      justify-self: start;
+      width: auto;
+      min-height: 44px;
+      margin: 0;
+      padding: 10px 18px;
+      border: 1px solid #850024;
+      border-radius: 8px;
+      background: #850024;
+      color: #fff;
+    }
+
+    .nueva-actividad .actividad-guardar:hover {
+      background: #69001d;
+    }
+
+    .nueva-actividad #form-actividad :focus-visible {
+      outline: 2px solid #850024;
+      outline-offset: 3px;
+    }
+
+    .nueva-actividad #mensaje-actividad {
+      margin: 0;
+    }
+
+    @media (max-width: 540px) {
+      .nueva-actividad .fila-actividad {
+        grid-template-columns: 1fr;
+      }
+
+      .nueva-actividad .actividad-guardar {
+        justify-self: stretch;
+      }
+    }
+  </style>
 </head>
 
 <body>
-  <div class="app">
+  <div class="app pagina-institucional">
     <header class="top encabezado-con-logo">
       <div class="brand">My time, My rules</div>
+
+      <nav class="tabs" aria-label="Secciones de My time, My rules">
+        <div>
+          <a class="tab" href="index.html">Inicio</a>
+          <a class="tab" href="calendario.html">Calendario</a>
+          <a class="tab" href="agregar.html" aria-current="page">Actividades</a>
+          <a class="tab" href="perfil.html">Mi perfil</a>
+        </div>
+      </nav>
+
       <img class="logo-up" src="./Logo UP.png"
         alt="Universidad Panamericana, SMART Center, Campus Aguascalientes">
     </header>
@@ -25,15 +141,17 @@
       </div>
 
       <form id="form-actividad" class="actividad-formulario">
-        <label for="titulo">Título</label>
-        <input id="titulo" name="titulo" type="text"
-          placeholder="Ej. Entrenamiento de fútbol" required>
+        <div class="campo-actividad">
+          <label for="titulo">Título</label>
+          <input id="titulo" name="titulo" type="text"
+            placeholder="Ej. Entrenamiento de fútbol" required>
+        </div>
 
-        <label for="materia">
-          Materia <small></small>
-        </label>
-        <input id="materia" name="materia" type="text"
-          placeholder="Ej. Matemáticas o deporte">
+        <div class="campo-actividad">
+          <label for="materia">Materia <small>(opcional)</small></label>
+          <input id="materia" name="materia" type="text"
+            placeholder="Ej. Matemáticas o deporte">
+        </div>
 
         <fieldset class="actividad-tipos">
           <legend>Tipo de actividad</legend>
@@ -86,19 +204,27 @@
           </div>
         </fieldset>
 
-        <label for="fecha">Fecha de entrega</label>
-        <input id="fecha" name="fecha" type="date" required>
+        <div class="fila-actividad">
+          <div class="campo-actividad">
+            <label for="fecha">Fecha de entrega</label>
+            <input id="fecha" name="fecha" type="date" required>
+          </div>
 
-        <label for="hora">Hora de entrega</label>
-        <input id="hora" name="hora" type="time" required>
+          <div class="campo-actividad">
+            <label for="hora">Hora de entrega</label>
+            <input id="hora" name="hora" type="time" required>
+          </div>
+        </div>
 
-        <label for="recordatorio">
-          Recordatorio <small></small>
-        </label>
-        <input id="recordatorio" name="recordatorio" type="datetime-local">
+        <div class="campo-actividad">
+          <label for="recordatorio">Recordatorio <small>(opcional)</small></label>
+          <input id="recordatorio" name="recordatorio" type="datetime-local">
+        </div>
 
-        <label for="notas">Notas <small>(opcional)</small></label>
-        <textarea id="notas" name="notas" rows="3"></textarea>
+        <div class="campo-actividad">
+          <label for="notas">Notas <small>(opcional)</small></label>
+          <textarea id="notas" name="notas" rows="3"></textarea>
+        </div>
 
         <button class="actividad-guardar" type="submit">
           <span aria-hidden="true">＋</span> Guardar actividad
@@ -107,15 +233,6 @@
         <p id="mensaje-actividad" role="status"></p>
       </form>
     </main>
-
-    <nav class="tabs" aria-label="Secciones de My time, My rules">
-      <div>
-        <a class="tab" href="index.html">Inicio</a>
-        <a class="tab" href="calendario.html">Calendario</a>
-        <a class="tab" href="agregar.html" aria-current="page">Actividades</a>
-        <a class="tab" href="perfil.html">Mi perfil</a>
-      </div>
-    </nav>
   </div>
 
   <script src="https://accounts.google.com/gsi/client" async></script>
